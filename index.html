@@ -436,6 +436,21 @@ footer {padding:14px 12px;font-size:12px}
 section {padding:16px 0}
 summary {font-size:14px;padding:12px}
 }
+
+.energy-nav {display:flex;gap:8px}
+.energy-nav a {display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #4e7591;border-radius:8px;background:#123752;color:#fff;text-decoration:none;font-size:14px;font-weight:650}
+.energy-nav svg {width:22px;height:22px;fill:none;stroke:#ffca67;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.energy-nav a:nth-child(2) svg {stroke:#75d7ff}
+.energy-nav a:nth-child(3) svg {stroke:#5be6bc}
+.energy-nav a:hover,.energy-nav a:focus-visible {background:#245676;border-color:#acdff9}
+.product-row {gap:10px}
+.product-row a {padding:11px 15px;font-size:13px}
+.product-row strong {margin:0 0 3px;font-size:17px}
+.product-row a:nth-child(1){border-left:4px solid #e9a72b}
+.product-row a:nth-child(2){border-left:4px solid #1684cc}
+.product-row a:nth-child(3){border-left:4px solid #099780}
+@media(max-width:900px){.energy-nav a{padding:6px 8px;font-size:13px;gap:4px}.energy-nav svg{width:18px;height:18px}}
+@media(max-width:370px){.energy-nav{gap:4px}.energy-nav a{padding:5px}}
 </style>
 </head>
 <body>
@@ -466,9 +481,13 @@ summary {font-size:14px;padding:12px}
     <div class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">SOLAR PV &nbsp; / &nbsp; WIND &nbsp; / &nbsp; STORAGE</span>
-          <h1>Renewable energy design &amp; CAD software</h1>
-          <p>Plan PV layouts, prepare structural drawings and design substations. Model generation, storage and project returns in the same workflow.</p>
+          <nav class="energy-nav" aria-label="Energy software">
+            <a href="#pv-layout"><svg viewBox="0 0 24 24"><path d="M5 4h14l3 12H2zM12 4v16m-5 0h10M4 10h16"/></svg>Solar PV</a>
+            <a href="#wind"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="2"/><path d="M12 8V1l2 4-2 3m-2 3-8 4 3-4h5m9 5-5-5 5 1 3 5zM12 12v10m-4 0h8"/></svg>Wind</a>
+            <a href="#bess"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="13" rx="2"/><path d="M22 10v5M12 8l-4 5h5l-3 4"/></svg>BESS</a>
+          </nav>
+          <h1>Solar, wind &amp; BESS design software</h1>
+          <p>Lay out solar arrays and wind farms, size battery storage and simulate hybrid dispatch. Prepare structural and substation drawings for your project.</p>
           <div class="hero-ctas">
             <a href="#studios" class="btn-primary">Explore software</a>
             <a href="#drawings" class="btn-outline">Sample drawings</a>
@@ -483,9 +502,12 @@ summary {font-size:14px;padding:12px}
     <div class="container products">
       <h2>Design software</h2>
       <div class="product-row">
-        <a href="#pv-layout"><small>01 &nbsp; / &nbsp; SOLAR</small><strong>PV Layout ↗</strong>Place module tables and check pitch, tilt and setbacks.</a>
-        <a href="#ga-structure"><small>02 &nbsp; / &nbsp; STRUCTURAL</small><strong>GA Structure Design ↗</strong>Prepare general arrangement drawings for PV mounting structures.</a>
-        <a href="#substation"><small>03 &nbsp; / &nbsp; ELECTRICAL</small><strong>Substation Design ↗</strong>Review transformer loading, switchgear and protection.</a>
+        <a href="#pv-layout"><strong>PV Layout ↗</strong>Array placement, pitch and shading</a>
+        <a href="#wind"><strong>Wind Farm Design ↗</strong>Turbine siting, wake losses and annual yield</a>
+        <a href="#bess"><strong>BESS Design ↗</strong>Battery sizing, dispatch and thermal loads</a>
+        <a href="#ga-structure"><strong>GA Structure Design ↗</strong>PV mounting and general arrangements</a>
+        <a href="#substation"><strong>Substation Design ↗</strong>Transformers, switchgear and protection</a>
+        <a href="#hybrid"><strong>Hybrid Systems ↗</strong>Solar, wind and storage at a shared grid limit</a>
       </div>
     </div>
     <dialog id="plantDialog" aria-label="Animated solar plant"><button id="closePlant">Close ×</button><img alt="Enlarged solar plant animation"></dialog>
@@ -521,37 +543,37 @@ summary {font-size:14px;padding:12px}
           </ul>
         </div>
 
-        <div class="studio-card wind">
-          <h3>Wind + BESS Design Studio (IEC 61400-1)</h3>
+        <div class="studio-card wind" id="wind" data-focus="Wind Farm Design">
+          <h3>Wind Farm Design</h3>
           <p>End-to-end wind farm sizing with automatic standards compliance correction.</p>
           <ul>
             <li>NASA POWER 50 m wind fetch, hub-height shear &amp; ISO air density correction</li>
             <li>Utility WTG catalog (Vestas, Siemens Gamesa, GE, Suzlon, Envision)</li>
             <li>Polygon micro-siting, Jensen (Park) wake loss &amp; M40 concrete pad foundation</li>
             <li>IEC 61400-24 LPL I protection, 33/132/220 kV Pooling Substation &amp; 8760 AEP</li>
-          </ul>
+          <li><a href="#wind-sheet">View the 33.6 MW wind farm</a></li></ul>
         </div>
 
-        <div class="studio-card bess">
-          <h3>BESS &amp; Substation Engineering</h3>
+        <div class="studio-card bess" id="bess" data-focus="BESS Design">
+          <h3>BESS Design</h3>
           <p>AC-coupled, DC-coupled, and hybrid storage with full electrical protection.</p>
           <ul>
             <li>8 operating modes: Peak Shaving, Arbitrage, RTC Firming, Black Start &amp; more</li>
             <li>NFPA 855 3.0 m container spacing, thermal HVAC &amp; multi-year degradation</li>
             <li>Universal AC/DC cable loss calculator &amp; 7-tool Engineering Toolkit with PDF export</li>
             <li>Nearby Grid Feed-In Point (POI) tracking &amp; ETAP / DIgSILENT bus model export</li>
-          </ul>
+          <li><a href="#storage-sheet">View the battery sizing diagram</a></li></ul>
         </div>
 
-        <div class="studio-card hybrid">
-          <h3>Hybrid 8760 &amp; CAPEX / RESCO IRR Studio</h3>
+        <div class="studio-card hybrid" id="hybrid" data-focus="Solar + Wind + BESS Hybrid &amp; IRR">
+          <h3>Hybrid Systems</h3>
           <p>Synchronized Solar + Wind + BESS dispatch linked directly to bankable returns.</p>
           <ul>
             <li>Shared Grid POI limit, curtailment capture &amp; HT evacuation line loss deduction</li>
             <li>CAPEX &amp; RESCO (OPEX/PPA) models with Project IRR, Equity IRR &amp; Min/Avg DSCR</li>
             <li>Accelerated depreciation tax shield, Year-11 BESS augmentation &amp; LCOE</li>
             <li>3×3 Tariff × CAPEX sensitivity matrix &amp; 25-year RESCO Host Savings schedule</li>
-          </ul>
+          <li><a href="#hybrid-sheet">View hybrid energy flows</a></li></ul>
         </div>
       </div>
     </div>
@@ -882,7 +904,7 @@ summary {font-size:14px;padding:12px}
             <select id="demoFocus">
               <option>PV Layout</option><option>GA Structure Design</option><option>Substation Design</option><option>Solar + Wind + BESS Hybrid &amp; IRR</option>
               <option>Utility &amp; C&amp;I Solar PV + CAD</option>
-              <option>Wind + BESS Design Studio</option>
+              <option>Wind Farm Design</option><option>BESS Design</option><option>Wind + BESS Design Studio</option>
               <option>Enterprise Multi-Seat License</option>
             </select>
           </div>
@@ -1214,7 +1236,8 @@ byId('smaller').onclick = () => zoomSheet(scale - 1);
     results: {charts:'Energy charts',terrain:'3D terrain'},
     pricing: {pricing:'Plans',faq:'FAQ'}
   };
-  const products = ['pv-layout','ga-structure','substation'];
+  const products = ['pv-layout','ga-structure','substation','wind','bess','hybrid'];
+  const sheetLinks={'solar-sheet':0,'wind-sheet':1,'storage-sheet':2,'hybrid-sheet':3,'grid-sheet':8};
   const panels = [...document.querySelectorAll('main > section')];
   const sub = get('subnav');
   function collapse(item, heading, name) {
@@ -1229,6 +1252,8 @@ byId('smaller').onclick = () => zoomSheet(scale - 1);
   document.querySelectorAll('.studio-card,.faq-card,#catalog article').forEach(item=>{
     collapse(item,item.querySelector('h3,h4'),item.parentElement.className || 'catalog');
   });
+  const productGrid=document.querySelector('.studios-grid');
+  for(const id of ['bess','wind','pv-layout'])productGrid.prepend(get(id));
   for(const id of products){
     const card=get(id);
     const link=card.querySelector('a[href="#demo"]') || document.createElement('a');
@@ -1236,13 +1261,13 @@ byId('smaller').onclick = () => zoomSheet(scale - 1);
       link.href='#demo';link.textContent='Request a demo';
       const li=document.createElement('li');li.append(link);card.querySelector('ul').append(li);
     }
-    link.onclick=()=>{ get('demoFocus').value=card.querySelector('summary').textContent;get('draft').hidden=true; };
+    link.onclick=()=>{ get('demoFocus').value=card.dataset.focus || card.querySelector('summary').textContent;get('draft').hidden=true; };
   }
   function route(){
     const hash = location.hash.slice(1);
     let selected = hash==='results'?'charts':hash;
     if(products.includes(hash))selected='studios';
-    if(hash==='grid-sheet'||hash==='solar-sheet')selected='drawings';
+    if(Object.hasOwn(sheetLinks,hash))selected='drawings';
     if(!panels.some(section=>section.id===selected))selected='home';
     const key=Object.keys(groups).find(k=>Object.hasOwn(groups[k],selected))||selected;
     panels.forEach(section=>section.hidden=section.id!==selected);
@@ -1260,8 +1285,7 @@ byId('smaller').onclick = () => zoomSheet(scale - 1);
       sub.append(a);
     }
     if(products.includes(hash))get(hash).querySelector('details').open=true;
-    if(hash==='grid-sheet')selectSheet(8);
-    if(hash==='solar-sheet')selectSheet(0);
+    if(Object.hasOwn(sheetLinks,hash))selectSheet(sheetLinks[hash]);
     if(get('plantDialog').open)get('plantDialog').close();
     if(get('viewer').open)get('viewer').close();
     setMenu(false);
