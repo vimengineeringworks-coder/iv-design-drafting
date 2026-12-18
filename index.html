@@ -739,7 +739,7 @@ summary {font-size:14px;padding:12px}
     </dialog>
   </section>
   <section id="terrain"><div class="container"><article id="terrainBox">
-        <div class="terrain-top"><h3>Site elevation</h3><button id="resetTerrain">Reset view</button></div>
+        <div class="terrain-top"><h3>Sample terrain elevation</h3><button id="resetTerrain">Reset view</button></div>
         <canvas id="land" aria-label="3D elevation mesh. Drag to rotate and tilt, or use the controls below."></canvas>
         <div class="legend3d"><span>327 m</span><i></i><span>393 m</span><b>◇ Approximate site area</b></div>
         <div class="terrain-controls">
@@ -753,16 +753,16 @@ summary {font-size:14px;padding:12px}
       <p class="source-note">Drag to rotate and tilt. The 25 × 25 elevation grid covers the site and surrounding land. Gold outlines mark the site at grid resolution. Source — Open-Meteo elevation data, approximately 30 m spacing. Preliminary terrain for planning only. A field survey is required for grading.</p>
       </div></section><section id="charts"><div class="container"><h2>Design and simulation results</h2>
         <article style="background:#102b46;color:white;border-radius:14px;padding:18px 22px;margin-bottom:18px">
-          <h3 style="color:white;margin:0 0 8px">Sri Lanka · Ground-mounted PV layout</h3>
-          <p style="color:#cbe6f4;margin:0 0 12px;font-size:14px">Design sample · 18 December 2026 · Equipment ratings from the layout model</p>
+          <h3 style="color:white;margin:0 0 8px">Ground-mounted PV layout</h3>
+          <p style="color:#cbe6f4;margin:0 0 12px;font-size:14px">Illustrative design · Equipment ratings from the layout model</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px 36px;font-size:14px">
             <div><strong style="font-size:20px;color:#80e6ce">13.084 MWp DC</strong><br>18,172 modules × 720 Wp</div>
             <div><strong style="font-size:20px;color:#80e6ce">12.21 MW AC</strong><br>37 string inverters × 330 kW</div>
             <div><strong style="font-size:20px;color:#80e6ce">649 tables</strong><br>28 modules per table</div>
           </div>
         </article>
-        <h2>Pilot study simulations</h2><div class="plots">
-        <article><h3>Monthly solar generation</h3><p>Simulated energy and global horizontal irradiation (GHI) from the pilot study.</p>
+        <h2>Energy simulation examples</h2><div class="plots">
+        <article><h3>Monthly solar generation</h3><p>Monthly energy and global horizontal irradiation (GHI) for a simulated PV array.</p>
         <div id="pvGraph"></div><label>Inspect month<input type="range" id="month" min="0" max="11" value="2"></label><output id="pvRead" for="month"></output>
         <p class="source-note">Solar yield simulation · NASA POWER climatology. Estimates use monthly weather averages.</p></article>
         <article><h3>Battery dispatch</h3><p>Charging and discharging power in a 24-hour price arbitrage simulation.</p>
@@ -1583,7 +1583,7 @@ const sources=[
 const count=(label,value)=>[label,value,1,1e7,true];
 const pct=(label,value)=>[label,value,0.01,100];
 const tools=[
- [1,'PV capacity & DC/AC ratio','Sri Lanka layout export',[
+ [1,'PV capacity & DC/AC ratio','Ground-mounted PV layout',[
  count('Tables',649),count('Modules / table',28),['Module Wp',720],count('Inverters',37),['Unit kW',330]],
  (t,m,w,n,k)=>[['DC MWp',t*m*w/1e6],['AC MW',n*k/1000],['DC/AC',t*m*w/(1000*n*k)]],
  'DC = tables × modules per table × Wp ÷ 10⁶. AC = units × kW ÷ 1,000. Divide DC by AC for the ratio.',
@@ -1605,11 +1605,11 @@ const tools=[
  return [['Sun height °',a/rad],['Row gap (m)',s],['Pitch (m)',w*cos(t)+s]]},
  'Pitch = length × cos(tilt) + gap. Gap = rise × cos(solar offset from south) ÷ tan(sun height).',
  'Level ground and south-facing rows. No low-sun cap. Near the horizon, check terrain and local shading with a time series.'],
- [4,'Specific yield & performance ratio','Mettur pilot · January simulation',[
+ [4,'Specific yield & performance ratio','January generation example',[
  ['AC energy (MWh)',621.41,0],['DC rating (MWp)',4.3264],['Plane irradiation (kWh/m²)',172]],
  (e,p,h)=>[['Yield (kWh/kWp)',e/p],['PR (%)',100*e/p/h]],
  'Yield = AC energy ÷ DC rating. PR = yield ÷ reference hours × 100. Reference hours use 1 kW/m².',
- 'Use the same period for both measurements. Pilot inputs are rounded.'],
+ 'Use the same period for both measurements. Example inputs are rounded.'],
  [13,'Wind energy & capacity factor','Eight-turbine software study',[
  count('Turbines',8),['Unit MW',4.2],['Net capacity factor (%)',31.31937,0,100]],
  (n,p,f)=>[['Installed MW',n*p],['Annual MWh',n*p*87.6*f]],
@@ -1645,7 +1645,7 @@ const tools=[
  (r,l,w,n,h,i,t,k)=>{const a=l*w,b=(floor(l/5)+1)*w+(floor(w/5)+1)*l+n*h;return [['Buried length (m)',b],['Resistance (Ω)',r*(1/b+(1+1/(1+.6*sqrt(20/a)))/sqrt(20*a))],['Thermal area (mm²)',1000*i*sqrt(t)/k]]},
  'For area A and buried length L, R = ρ × [1/L + (1 + 1/(1 + 0.6√(20/A)))/√(20A)]. Thermal area = fault amperes × √seconds ÷ k.',
  'Nominal 5 m mesh, 0.6 m burial. Verify conductor material, fault split, temperatures and k independently. The original example failed the touch voltage check (1,122 V vs 735 V limit). Resistance alone cannot establish safety.'],
- [21,'Civil site area','Mettur pilot · capacity model',[
+ [21,'Civil site area','Land area example',[
  ['Gross m²',72801.9],['Setbacks m²',3014.54,0],['Slope exclusions m²',29448.37,0]],
  (a,b,c)=>{if(b+c>a)throw Error('Exclusions exceed the site area.');return [['Net m²',a-b-c],['Net hectares',(a-b-c)/1e4],['Developable (%)',100*(a-b-c)/a]]},
  'Net area = gross area − setbacks − slope exclusions. Divide by 10,000 for hectares.',
