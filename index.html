@@ -1860,3 +1860,29 @@ switchView(0);items[0].box.open=true;
   window.addEventListener('hashchange',applyLicensingUpdate);
 })();
 </script>
+
+<script>
+(function(){
+ const css=document.createElement('style');
+ css.textContent='.sample-gallery{margin:18px auto 24px}.sample-gallery h2{font-size:22px;margin:0 0 4px}.sample-gallery p{color:#526579;margin:0 0 12px;font-size:14px}.sample-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sample-gallery-grid a{display:block;min-width:0;border:1px solid #d4e1eb;border-radius:10px;overflow:hidden;background:white;text-decoration:none;color:#123553}.sample-gallery-grid img{display:block;width:100%;height:130px;object-fit:contain;background:#eaf0f5}.sample-gallery-grid strong{display:block;padding:10px 12px;font-size:14px}.sample-gallery-grid a:focus-visible{outline:3px solid #0284c7}.sample-gallery-note{font-size:12px!important;margin-top:8px!important}#charts #cad-layout-update{margin:16px 0;padding:12px}#draft .copy-draft{margin:8px 0;padding:8px 12px;border:1px solid #a9bdcf;border-radius:6px;background:white;color:#123553;cursor:pointer}@media(max-width:620px){.sample-gallery-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.sample-gallery-grid a{flex:0 0 70%;scroll-snap-align:start}.sample-gallery-grid img{height:110px}}';
+ document.head.append(css);
+ function improve(){
+  const update=document.getElementById('cad-layout-update');
+  const charts=document.querySelector('#charts .container');
+  if(update && charts){charts.append(update); const d=update.querySelector('details');if(d)d.open=false;}
+  const home=document.querySelector('#home .products');
+  if(home && typeof selectSheet==='function' && !document.getElementById('sample-gallery')){
+   const gallery=document.createElement('div');gallery.id='sample-gallery';gallery.className='container sample-gallery';
+   gallery.innerHTML='<h2>Explore sample drawings</h2><p>Preview solar, wind and battery storage layouts in the drawing viewer.</p><div class="sample-gallery-grid"></div><p class="sample-gallery-note">Illustrative design examples. Site-specific engineering review is required.</p>';
+   const grid=gallery.querySelector('.sample-gallery-grid');
+   const entries=[['Solar PV layout','solar-sheet'],['Wind farm layout','wind-sheet'],['BESS layout','storage-sheet']];
+   try{entries.forEach(([label,hash],i)=>{selectSheet(i);const src=document.getElementById('sheetPreview').src;const a=document.createElement('a');a.href='#'+hash;const img=document.createElement('img');img.src=src;img.alt=label+' sample drawing';img.loading='lazy';const title=document.createElement('strong');title.textContent=label+' ↗';a.append(img,title);grid.append(a);});}finally{selectSheet(0);}
+   if(grid.children.length)home.after(gallery);
+  }
+  const draft=document.getElementById('draft');
+  if(draft && !draft.querySelector('.copy-draft')){const copy=document.createElement('button');copy.type='button';copy.className='copy-draft';copy.textContent='Copy email draft';const status=document.createElement('span');status.setAttribute('role','status');copy.onclick=async()=>{const text=document.getElementById('draftText');try{await navigator.clipboard.writeText(text.value);status.textContent=' Copied.';}catch(e){text.focus();text.select();status.textContent=' Text selected. Use your copy command.';}};draft.append(copy,status);}
+  const form=document.getElementById('demoForm');if(form && !document.getElementById('demo-help')){const help=document.createElement('p');help.id='demo-help';help.textContent='Prepare your enquiry, review the draft, then send it from your email app. You can also copy the draft.';form.prepend(help);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',improve);else improve();
+})();
+</script>
