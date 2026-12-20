@@ -1888,3 +1888,19 @@ switchView(0);items[0].box.open=true;
 </script>
 
 <script>document.addEventListener('DOMContentLoaded',function(){const links={'#solar-sheet':0,'#wind-sheet':1,'#storage-sheet':2,'#hybrid-sheet':3,'#grid-sheet':8};if(Object.prototype.hasOwnProperty.call(links,location.hash)&&typeof selectSheet==='function')selectSheet(links[location.hash]);});</script>
+
+<script id="structure-ga-demo-widget">
+(function(){
+ function addDemo(){
+  var charts=document.querySelector('#charts .container')||document.querySelector('#charts');
+  if(charts&&!document.getElementById('structure-ga-result')){
+   var box=document.createElement('div');box.id='structure-ga-result';
+   box.innerHTML='<details style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin:16px 0;background:#fff;color:#172b42"><summary style="cursor:pointer;font-weight:700">Structure GA Build · Fixed-tilt solar demo</summary><p>Generated general arrangement drawing for a two-leg ground-mounted 2 × 20 module table. Tilt 15°, basic wind speed 39 m/s.</p><a href="structure-ga-demo.svg" target="_blank" rel="noopener"><img src="structure-ga-demo.svg" alt="Generated structural GA drawing with plan, elevations and member schedule" style="width:100%;height:auto;border:1px solid #cbd5e1;border-radius:6px"></a><p><strong>Software result · PASS</strong> · Maximum D/C 0.593 · Steel 877.27 kg · M20 concrete 2.155 m³.</p><p>Illustrative model output. Site-specific structural and foundation design requires independent engineering review.</p><a href="structure-ga-demo.svg" target="_blank" rel="noopener">Open full drawing</a></details>';
+   charts.appendChild(box);
+  }
+  var drawings=document.querySelector('#drawings .container')||document.querySelector('#drawings');
+  if(drawings&&!document.getElementById('structure-ga-link')){var link=document.createElement('a');link.id='structure-ga-link';link.href='#structure-ga-result';link.textContent='View Structure GA demo drawing and results';link.style.cssText='display:inline-block;margin:12px;padding:10px;color:#075985';drawings.appendChild(link);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addDemo);else addDemo();
+})();
+</script>
