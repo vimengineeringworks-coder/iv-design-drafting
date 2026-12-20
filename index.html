@@ -1844,3 +1844,19 @@ switchView(0);items[0].box.open=true;
 
 
 <section id="cad-layout-update" style="max-width:900px;margin:24px auto;padding:20px;background:#eef6ff;color:#13263b;border-radius:12px"><details open><summary><strong>Solar PV CAD Layout Automation</strong></summary><p>Our engineering software supports automated PV layouts, 3D visualization, string mapping and drawing exports.</p><p>Fresh software tests passed 11/11. The production build succeeded. Lint completed with warnings. Engineering outputs require independent validation before construction use.</p></details></section>
+
+<script>
+(function(){
+  function applyLicensingUpdate(){
+    const pricing=document.getElementById('pricing');
+    if(pricing) pricing.innerHTML='<div class="container"><div class="section-hdr"><h2>Licensing &amp; Contact Sales</h2><p>Licensing options are being finalized. Contact us to discuss your software needs and request a tailored quote.</p></div><div class="license-contact"><a class="btn-primary" href="mailto:meganathan@ivdesign.in?subject=Software%20licensing%20enquiry">Contact Sales</a><a class="btn-outline" href="#demo">Request Demo</a></div></div>';
+    document.querySelectorAll('#navLinks a[href="#pricing"],#subnav a[href="#pricing"]').forEach(a=>a.textContent='Licensing');
+    document.querySelectorAll('.studio-card details,.faq-card details,#catalog article details').forEach(d=>d.removeAttribute('name'));
+  }
+  const style=document.createElement('style');
+  style.textContent='.license-contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.studios-grid,.faq-grid,#catalog{align-items:start}.studio-card,.faq-card,#catalog article{align-self:start;min-width:0}';
+  document.head.append(style);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',applyLicensingUpdate); else applyLicensingUpdate();
+  window.addEventListener('hashchange',applyLicensingUpdate);
+})();
+</script>
