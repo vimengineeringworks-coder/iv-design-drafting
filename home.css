@@ -138,3 +138,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #198765;outline-offset:3p
 .wind-turbine-key{background:#fff;border:1px solid #48646b}
 .wind-grid-key{background:#456174}
 .wind-terrain-note{font-size:13px;color:#496363}
+.home-solar-art{display:flex;flex-direction:column;justify-content:center;background:#0d1725}
+.home-solar-art img{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:100%;object-fit:contain;flex:1;min-height:0}
+.home-solar-art figcaption{position:relative;inset:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:10px 14px;background:#132437;color:#e7f2f4}
+.home-solar-art figcaption span,.home-solar-art figcaption a,.home-solar-art figcaption button{background:#20364a;border:1px solid #395367;border-radius:5px;color:#f0f7f7;padding:7px 10px;font-size:11px;font-weight:600;text-decoration:none}
+.home-solar-art figcaption button{width:auto;flex:0 0 auto;cursor:pointer;background:#176c61;border-color:#39897a}
+.home-solar-art figcaption button:hover,.home-solar-art figcaption a:hover{filter:brightness(1.2)}
+@media(max-width:640px){.home-solar-art{height:auto;min-height:0}.home-solar-art img{flex:none}}
