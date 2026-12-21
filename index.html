@@ -6,7 +6,8 @@
   <title>IV DESIGN &amp; DRAFTING — Solar PV, Wind, BESS &amp; Hybrid Engineering Software</title>
   <link rel="icon" type="image/png" href="assets/iv_logo.png" />
   <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="home.css?v=2" />
+  <link rel="stylesheet" href="home.css?v=3" />
+  <link rel="stylesheet" href="polish.css?v=1" />
 </head>
 <body>
   <header>
@@ -21,12 +22,9 @@
       <button type="button" id="menuButton" aria-controls="navLinks" aria-expanded="false">Menu</button>
       <div class="nav-links" id="navLinks">
         <a href="#home">Home</a>
-        <a href="#studios">Software</a><a href="#structure-release">Structure Update</a>
-        <a href="#cad-test-results">CAD Results</a>
-        <a href="#drawings">Drawings</a>
+        <a href="#studios">Software</a>
         <a href="#charts">Results</a>
-        <a href="#roi">Returns</a><a href="#standards">Knowledge</a>
-        <a href="#faq">Support</a>
+        <a href="#toolkit">Tools</a><a href="#standards">Knowledge</a>
         <a href="#demo" class="btn-nav">Request Demo</a>
       </div>
     </nav>
@@ -108,11 +106,24 @@
           <img src="assets/storage-plan.svg" alt="Battery sizing from the software sample test">
           <div><span class="home-kicker">03 / Storage</span><h3>Battery storage <b>↗</b></h3><p>Capacity sizing, dispatch and balance of plant.</p></div>
         </a>
+        <a class="home-card" href="#solution-ga">
+          <img src="assets/structure-ga-result.png" loading="lazy" alt="Generated solar structure general arrangement drawing">
+          <div><span class="home-kicker">04 / Structures</span><h3>GA structure design <b>↗</b></h3><p>General arrangements, framing and drawing sheets.</p></div>
+        </a>
+        <a class="home-card" href="#solution-substation">
+          <img src="assets/ht_mv_sld.svg" loading="lazy" alt="High and medium voltage substation single-line diagram">
+          <div><span class="home-kicker">05 / Electrical</span><h3>Substation design <b>↗</b></h3><p>Single-line diagrams, equipment and electrical schedules.</p></div>
+        </a>
+        <a class="home-card" href="#cad-test-results">
+          <img src="assets/cad-layout-workspace.png" loading="lazy" alt="PV CAD layout workspace with rooftop design checks">
+          <div><span class="home-kicker">06 / CAD</span><h3>CAD layout preparation <b>↗</b></h3><p>Rooftop layouts, design checks and drawing exports.</p></div>
+        </a>
       </div>
       <div class="home-more">
         <span>More engineering tools</span>
-        <a href="#solution-hybrid">Hybrid systems ↗</a><a href="#solution-ga">GA structures ↗</a><a href="#solution-substation">Substations ↗</a><a href="#solution-civil">Civil works ↗</a>
+        <a href="#solution-hybrid">Hybrid systems ↗</a><a href="#solution-civil">Civil works ↗</a><a href="#standards">Standards &amp; calculations ↗</a>
       </div>
+      <p class="result-note">Visuals include software screenshots and illustrative sample diagrams. <a href="#charts">Review results and assumptions →</a></p>
     </div>
     <dialog id="plantDialog" aria-label="Animated solar plant"><button id="closePlant">Close ×</button><img id="plantImage" src="assets/iv_3d_view_demo.gif" alt="Animated 3D solar plant layout"></dialog>
   </section>
@@ -461,8 +472,10 @@
               <option value="CAPEX">CAPEX (Owner-funded)</option>
             </select>
           </div>
-          <div class="field"><label for="inpTariff">PPA / Export Tariff (₹/kWh)</label><input id="inpTariff" type="number" required min="0" value="4.25" step="any" /></div>
-          <div class="field"><label for="inpRetail">Host Retail Tariff (₹/kWh)</label><input id="inpRetail" type="number" required min="0" value="7.50" step="any" /></div>
+          <div class="field"><label for="inpCapex">Total CAPEX override (₹ crore)</label><input id="inpCapex" type="number" min="0" step="any" placeholder="Auto estimate" aria-describedby="capexHelp" /><small id="capexHelp">Leave blank to use the capacity-based estimate.</small></div>
+          <div class="field"><label for="inpTariff" id="tariffLabel">Fixed PPA tariff (₹/kWh)</label><input id="inpTariff" type="number" required min="0" value="4.25" step="any" /></div>
+          <div class="field"><label for="inpRetail">Host retail tariff (₹/kWh)</label><input id="inpRetail" type="number" required min="0" value="7.50" step="any" /></div>
+          <div class="field" id="selfUseField" hidden><label for="inpSelfUse">Self-consumed energy (%)</label><input id="inpSelfUse" type="number" min="0" max="100" value="100" step="any" required /><small>Remaining energy receives the export tariff.</small></div>
         </div>
         <div class="roi-out">
           <div class="roi-kpis" aria-live="polite">
@@ -472,8 +485,9 @@
             <div class="kpi"><span id="outSecondLabel">25-Yr RESCO Host Savings</span><strong id="outSecond">--</strong></div>
           </div>
           <p style="font-size:12px; color:#64748b;">
-            Illustrative inputs per MW of solar and wind are 1,925 and 2,850 MWh/year at ₹3.8 and ₹6.2 crore/MW respectively. Storage costs ₹1.45 crore/MWh. Assumes full offtake, no degradation, no financing, no residual value, 25 identical years of operating cash flow, annual expenses of 1.35% of initial cost and 15% tax on positive operating income. Storage adds cost only. Payback is shown within the 25-year period. Host savings are undiscounted. Prices and tax are sample assumptions.
+            Screening assumptions · Solar and wind yield 1,925 and 2,850 MWh/MW/year, with estimated costs of ₹3.8 and ₹6.2 crore/MW. Storage costs ₹1.45 crore/MWh and adds no energy. The model assumes full offtake, 25 identical year-end cash flows, annual expenses of 1.35% of initial CAPEX and 15% tax on positive operating income. CAPEX revenue combines avoided retail purchases and exports. RESCO host savings equal retail cost less PPA payments, undiscounted. No degradation, financing, replacement, depreciation or residual value is included. Rates are illustrative and editable where shown.
           </p>
+          <p class="source-note" id="roiBreakdown" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -535,7 +549,7 @@
     <div class="container">
       <div class="section-hdr">
         <h2>Request a Live Walkthrough or Trial License</h2>
-        <p>Tell us your project focus (Solar, Wind, BESS, or Hybrid CAPEX/RESCO) or email us directly at <a href="mailto:meganathan@ivdesign.in" style="color:#0284c7; font-weight:700;">meganathan@ivdesign.in</a>.</p>
+        <p>Choose your engineering focus and prepare an email for our team. You can also contact <a href="mailto:meganathan@ivdesign.in">meganathan@ivdesign.in</a> directly.</p>
       </div>
       <form id="demoForm" class="contact-form">
         <div class="contact-grid">
@@ -554,11 +568,13 @@
         </div>
         <label for="demoNotes">Project notes (optional)</label>
         <textarea id="demoNotes" rows="3" placeholder="Tell us about your typical project MW size or CAD/financial workflow..."></textarea>
-        <button type="submit" class="btn-primary" style="width:100%;">Prepare Demo Email</button>
+        <p class="form-note">Your details stay in this browser until you send the email from your email app.</p>
+        <button type="submit" class="btn-primary" style="width:100%;">Prepare demo email</button>
         <div id="draft" hidden>
           <p role="status">Your request is ready to review. Send it from your email app or copy the text below and email it to meganathan@ivdesign.in.</p>
           <textarea aria-label="Demo email text" id="draftText" rows="8" readonly></textarea>
-          <a class="btn-primary" id="openEmail">Open email app</a>
+          <div class="draft-actions"><a class="btn-primary" id="openEmail">Open email app</a><button type="button" id="copyDraft">Copy draft</button></div>
+          <p id="copyStatus" role="status" aria-live="polite"></p>
         </div>
       </form>
     </div>
@@ -578,9 +594,10 @@
   </footer>
 
   <script src="results-data.js"></script>
-  <script src="script.js?v=7"></script>
+  <script src="finance-model.js?v=1"></script>
+  <script src="script.js?v=9"></script>
   <script src="terrain.js"></script>
-  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script>
+  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js?v=2"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script>
 </body>
 </html>
 

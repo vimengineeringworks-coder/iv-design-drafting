@@ -1,48 +1,36 @@
 const byId = id => document.getElementById(id);
 
-// Solve for the discount rate that reduces 25 equal annual receipts to initial cost.
-function projectIrr(cost, cash) {
-  if (cost <= 0 || cash <= 0) return 'N/A';
-  let low = -1, high = Math.max(1, cash / cost);
-  for (let i = 0; i < 80; i++) {
-    const rate = (low + high) / 2;
-    let value = 0;
-    for (let year = 0; year < 25; year++) value = (value + cash) / (1 + rate);
-    if (value > cost) low = rate;
-    else high = rate;
-  }
-  return ((low + high) * 50).toFixed(1).replace(/^-0\.0$/, '0.0') + '%';
-}
-
-const inputs = [...document.querySelectorAll('.form-grid input')];
 function updateRoiPreview() {
   const resco = byId('inpModel').value === 'RESCO';
-  byId('inpTariff').disabled = !resco;
-  byId('outSecondLabel').textContent = resco ? '25-Yr RESCO Host Savings' : 'Est. Simple Payback';
+  byId('selfUseField').hidden = resco;
+  byId('tariffLabel').textContent = resco ? 'Fixed PPA tariff (₹/kWh)' : 'Fixed export tariff (₹/kWh)';
+  byId('outSecondLabel').textContent = resco ? '25-year host savings' : 'Simple payback (after tax)';
   const number = id => byId(id).valueAsNumber;
-  const mw = number('inpSolar'), wind = number('inpWind');
-  const energy = mw * 1925 + wind * 2850;
-  const cost = mw * 3.8 + wind * 6.2 + number('inpBess') * 1.45;
-  const retail = number('inpRetail');
-  const price = resco ? number('inpTariff') : retail;
-  // All monetary amounts are in crore INR.
-  const operating = energy * price / 10000 - cost * 0.0135;
-  const cash = operating - Math.max(0,operating) * 0.15;
-  const savings = energy * (retail - price) * 25 / 10000;
-  if (inputs.some(input => !input.disabled && (!input.validity.valid || input.valueAsNumber > 1e7)) ||
-      ![energy, cost, cash, savings].every(Number.isFinite)) {
+  const ids = ['inpSolar','inpWind','inpBess','inpCapex','inpTariff','inpRetail'];
+  if (!resco) ids.push('inpSelfUse');
+  const result = ids.some(id => !byId(id).validity.valid || number(id) > 1e7) ? null :
+    FinanceModel.calculate({
+      solar:number('inpSolar'), wind:number('inpWind'), bess:number('inpBess'),
+      capex:byId('inpCapex').value === '' ? null : number('inpCapex'),
+      tariff:number('inpTariff'), retail:number('inpRetail'),
+      selfUse:resco ? 100 : number('inpSelfUse'), model:resco ? 'RESCO' : 'CAPEX'
+    });
+  if (!result || !Object.values(result).every(v => v === null || Number.isFinite(v))) {
     for (const id of ['outMwh', 'outCapex', 'outIrr', 'outSecond']) byId(id).textContent = '—';
+    byId('roiBreakdown').textContent = 'Enter valid non-negative values and a self-consumption percentage from 0 to 100.';
     return;
   }
+  const {energy, cost, revenue, opex, cash, savings, irr, payback} = result;
   byId('outMwh').textContent = Math.round(energy).toLocaleString() + ' MWh';
   byId('outCapex').textContent = '₹ ' + cost.toFixed(1) + ' Cr';
-  byId('outIrr').textContent = projectIrr(cost, cash);
-  let payback = 'N/A';
-  if (cost > 0) payback = cash > 0 && cost / cash <= 25
-    ? (cost / cash).toFixed(1) + ' yrs' : 'No payback in 25 yrs';
-  byId('outSecond').textContent = resco ? '₹ ' + savings.toFixed(1) + ' Cr' : payback;
+  byId('outIrr').textContent = irr === null ? 'N/A' : (irr * 100).toFixed(1) + '%';
+  byId('outSecond').textContent = resco ? '₹ ' + savings.toFixed(1) + ' Cr' :
+    cost === 0 ? 'N/A' : payback === null ? 'No payback in 25 yrs' : payback.toFixed(1) + ' yrs';
+  byId('roiBreakdown').textContent = 'Annual revenue / avoided cost ₹ ' + revenue.toFixed(2) +
+    ' Cr · Operating expenses ₹ ' + opex.toFixed(2) + ' Cr · After-tax cash flow ₹ ' + cash.toFixed(2) + ' Cr';
 }
 document.querySelector('.form-grid').addEventListener('input', updateRoiPreview);
+document.querySelector('.form-grid').addEventListener('change', updateRoiPreview);
 updateRoiPreview();
 
 const menu = byId('menuButton');
@@ -66,6 +54,18 @@ document.addEventListener('keydown', event => {
 
 const form = byId('demoForm');
 form.addEventListener('input', () => { byId('draft').hidden = true; });
+byId('copyDraft').addEventListener('click', async () => {
+  const draft = byId('draftText');
+  const status = byId('copyStatus');
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    status.textContent = 'Draft copied.';
+  } catch {
+    draft.focus();
+    draft.select();
+    status.textContent = 'Text selected. Press Ctrl+C or use your device’s copy command.';
+  }
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   const value = id => byId(id).value.trim();
@@ -80,6 +80,7 @@ form.addEventListener('submit', event => {
   link.href = 'mailto:meganathan@ivdesign.in?subject=' + encodeURIComponent(subject)
     + '&body=' + encodeURIComponent(body);
   byId('draft').hidden = false;
+  byId('copyStatus').textContent = '';
   byId('draftText').focus();
 });
 

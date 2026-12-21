@@ -1,9 +1,10 @@
 (() => {
   const get = id => document.getElementById(id);
   const groups = {
-    studios: {studios:'Products',features:'Feature finder',workflow:'PV workflow',toolkit:'Tools',deliverables:'Exports'},
-    results: {charts:'Results',layout3d:'3D PV layout',terrain:'3D terrain'},
-    pricing: {pricing:'Walkthrough',faq:'FAQ'}
+    studios: {studios:'Products',features:'Feature finder',workflow:'PV workflow','structure-release':'Structure design','cad-test-results':'CAD results'},
+    results: {charts:'Results',drawings:'Drawings',layout3d:'3D PV layout',terrain:'3D terrain',roi:'Returns'},
+    toolkit: {toolkit:'Calculators',deliverables:'Exports'},
+    standards: {standards:'Standards & calculations',pricing:'Deployment',faq:'Support FAQ'}
   };
   const products = ['pv-layout','ga-structure','substation','wind','bess','hybrid'];
   const sheetLinks={'solar-sheet':0,'wind-sheet':1,'storage-sheet':2,'hybrid-sheet':3,'civil-plan':4,'grid-sheet':8};
@@ -44,7 +45,8 @@
     panels.forEach(section=>section.hidden=section.id!==selected);
     if(selected==='layout3d')window.dispatchEvent(new Event('layout-view-show'));
     document.querySelectorAll('#navLinks a').forEach(a=>{
-      if(a.hash==='#'+(selected==='faq'?'faq':key==='results'?'charts':key))a.setAttribute('aria-current','page');
+      const active=key==='results'?'charts':key;
+      if(a.hash==='#'+active)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     sub.replaceChildren();

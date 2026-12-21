@@ -1,0 +1,39 @@
+/* Shared navigation, result cards and enquiry controls */
+:root {
+  --brand-ink: #132e30;
+  --brand-green: #16483b;
+  --brand-line: #d4e0d8;
+  --brand-muted: #496363;
+}
+header .nav-links { gap: clamp(12px, 1.5vw, 24px); }
+header .nav-links a { white-space: nowrap; }
+header .nav-links a[aria-current="page"] { box-shadow: 0 2px #16815d; }
+#subnav { border-bottom: 1px solid var(--brand-line); background: #f4f7f3; }
+.home-solar-art figcaption {
+  position: relative; inset: auto; display: flex; flex-flow: row wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+.home-solar-art figcaption #openPlant {
+  display: inline-flex; flex: 0 0 auto; width: auto; min-width: 0;
+  max-width: 100%; align-items: center; justify-content: center;
+}
+.home-card img { object-fit: contain; padding: 5px; }
+.home-card { box-shadow: 0 2px 5px #183c3210; }
+.result-note, .form-note {
+  color: var(--brand-muted); font-size: 14px; line-height: 1.5;
+}
+.result-note { margin-top: 16px; }
+.result-note a, #demo .section-hdr a { color: var(--brand-green); font-weight: 650; }
+.form-note { margin: 12px 0; }
+#draft { margin-top: 16px; }
+.draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+#copyDraft, .draft-actions .btn-primary {
+  border-radius: 7px; padding: 10px 16px; font-weight: 650; cursor: pointer;
+}
+#copyDraft { background: white; border: 1px solid #a8c1b4; color: var(--brand-green); }
+#copyStatus { color: var(--brand-muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .home-card { transition: none; }
+  .home-card:hover { transform: none; }
+}
