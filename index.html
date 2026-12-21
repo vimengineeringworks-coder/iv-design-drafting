@@ -51,6 +51,25 @@
         </figure>
       </div>
     </div>
+    <div class="home-solutions media-spotlight">
+      <div class="home-section-head">
+        <div><span class="home-kicker">3D design films</span><h2>Explore renewable plants in 3D</h2></div>
+      </div>
+      <div class="media-grid">
+        <article class="media-card">
+          <video controls playsinline preload="none" poster="assets/solar-3d-poster.png" aria-label="Illustrative 3D solar power plant animation">
+            <source src="assets/solar-3d.mp4" type="video/mp4">
+          </video>
+          <div><span class="home-kicker">Solar PV</span><h3>Solar power plant design</h3><p>Explore the array arrangement and service roads in an illustrative 3D scene.</p></div>
+        </article>
+        <article class="media-card">
+          <video controls playsinline preload="none" poster="assets/wind-3d-poster.png" aria-label="Illustrative 3D wind farm animation">
+            <source src="assets/wind-3d.mp4" type="video/mp4">
+          </video>
+          <div><span class="home-kicker">Wind</span><h3>Wind farm design</h3><p>View turbine placement and rotor movement across a sample terrain scene.</p></div>
+        </article>
+      </div>
+    </div>
     <div class="home-solutions">
       <div class="home-section-head">
         <div><span class="home-kicker">Solutions</span><h2>Explore by energy system</h2></div>
@@ -82,13 +101,13 @@
       <span class="home-kicker">Software spotlight</span>
       <h2>IV Structure Design and Drafting</h2>
       <p>Explore automated structural FEA and GA CAD workflows for ground-mounted solar structures. Review 3D models, load overlays and drawing sheet previews in version 4.5.0.</p>
-      <div class="home-cards">
+      <div class="home-cards" data-gallery="structure">
         <figure><img src="assets/structure-overview.png" alt="Ground-mount solar structure in the 3D viewer"><figcaption>3D structure overview</figcaption></figure>
         <figure><img src="assets/structure-detail.png" alt="Solar mounting structure framing detail"><figcaption>Structural framing detail</figcaption></figure>
         <figure><img src="assets/structure-sheets.png" alt="General arrangement drawing sheet preview"><figcaption>General arrangement sheet preview</figcaption></figure>
       </div>
         <details class="ga-result-detail"><summary>View previous GA design result</summary>
-          <figure><a href="assets/structure-ga-result.svg" target="_blank" rel="noopener"><img src="assets/structure-ga-result.png" alt="Generated structural general arrangement drawing"></a><figcaption>Generated GA drawing · 15° tilt · 39 m/s wind input</figcaption></figure>
+          <figure data-gallery="structure"><a href="assets/structure-ga-result.svg" target="_blank" rel="noopener"><img src="assets/structure-ga-result.png" alt="Generated structural general arrangement drawing"></a><figcaption>Generated GA drawing · 15° tilt · 39 m/s wind input</figcaption></figure>
           <p>The example reported a maximum utilisation of 0.593 and a foundation PASS. Site-specific structural and foundation checks require independent engineering review.</p>
         </details>
       <p>Demonstration models require project-specific engineering verification.</p>
@@ -137,12 +156,12 @@
     <div class="container">
         <details open class="cad-results-card">
           <summary><strong>CAD Layout Preparation — software results</strong></summary>
-          <div class="home-cards">
+          <div class="home-cards" data-gallery="cad">
             <figure><a href="assets/cad-layout-workspace.png" target="_blank" rel="noopener"><img src="assets/cad-layout-workspace.png" alt="CAD layout workspace showing rooftop PV arrays, obstacles and design checks"></a><figcaption>Rooftop PV layout and design checks</figcaption></figure>
             <figure><a href="assets/cad-layout-3d.png" target="_blank" rel="noopener"><img src="assets/cad-layout-3d.png" alt="3D solar layout showing rooftop modules and HVAC obstacles"></a><figcaption>3D solar layout and shading view</figcaption></figure>
           </div>
           <details class="ga-result-detail"><summary>Additional 3D views and single-line diagram</summary>
-            <div class="home-cards cad-extra-views">
+            <div class="home-cards cad-extra-views" data-gallery="cad">
               <figure><a href="assets/cad-rooftop-3d.png" target="_blank" rel="noopener"><img src="assets/cad-rooftop-3d.png" alt="Rooftop PV model with a highlighted staircase headroom"></a><figcaption>Rooftop model with staircase obstruction</figcaption></figure>
               <figure><a href="assets/cad-roof-3d.png" target="_blank" rel="noopener"><img src="assets/cad-roof-3d.png" alt="Long roof PV model in 3D daylight view"></a><figcaption>Long roof PV layout in 3D</figcaption></figure>
               <figure><a href="assets/cad-sld.png" target="_blank" rel="noopener"><img src="assets/cad-sld.png" alt="Commercial rooftop PV single-line diagram with inverters and grid connection"></a><figcaption>Commercial rooftop PV single-line diagram</figcaption></figure>
@@ -525,7 +544,13 @@
     </div>
   </section>
 
-  </main><footer>
+  </main>
+  <dialog id="mediaViewer" class="media-viewer" aria-label="Image gallery">
+    <div class="viewer-bar"><span id="viewerCount" aria-live="polite"></span><button type="button" id="viewerClose" aria-label="Close gallery">Close ×</button></div>
+    <img id="viewerImage" alt="">
+    <div class="viewer-bottom"><button type="button" id="viewerPrev" aria-label="Previous image">← Previous</button><p id="viewerCaption"></p><button type="button" id="viewerNext" aria-label="Next image">Next →</button></div>
+  </dialog>
+  <footer>
     <div class="container">
       <strong>IV DESIGN &amp; DRAFTING</strong> (v1.2.2 · Engine 6.0) — Solar PV, Wind, BESS, Hybrid &amp; Financial Engineering Platform.<br>
       Contact: <a href="mailto:meganathan@ivdesign.in" style="color:#38bdf8; text-decoration:none; font-weight:600;">meganathan@ivdesign.in</a>
@@ -535,7 +560,7 @@
   <script src="results-data.js"></script>
   <script src="script.js?v=7"></script>
   <script src="terrain.js"></script>
-  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js"></script>
+  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js"></script><script src="media-gallery.js"></script>
 </body>
 </html>
 
