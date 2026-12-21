@@ -70,6 +70,26 @@
         </article>
       </div>
     </div>
+    <div class="home-solutions wind-terrain-feature">
+      <div class="home-section-head">
+        <div><span class="home-kicker">Wind engineering · 3D result</span><h2>Wind terrain and cable routing</h2></div>
+      </div>
+      <div class="wind-terrain-panel">
+        <div class="wind-terrain-toolbar">
+          <button type="button" id="windOrbit" aria-pressed="true">3D view</button>
+          <button type="button" id="windPlan" aria-pressed="false">Plan view</button>
+          <label><input type="checkbox" id="windCables" checked> Cable routes</label>
+          <button type="button" id="windReset">Reset view</button>
+          <button type="button" id="windExport">Save view as PNG</button>
+        </div>
+        <canvas id="windTerrain" role="img" aria-label="Illustrative wind turbines and collection cable routes over sample elevation terrain"></canvas>
+        <div class="wind-terrain-legend"><span><i class="wind-route-key"></i> Collection cable</span><span><i class="wind-turbine-key"></i> Turbine</span><span><i class="wind-grid-key"></i> Substation</span></div>
+      </div>
+      <p class="wind-terrain-note">Illustrative routing over the site's sample elevation grid. Cable corridors and turbine positions require survey and electrical verification. Drag to rotate the 3D view.</p>
+      <details class="ga-result-detail"><summary>View the wind routing image</summary>
+        <figure data-gallery="wind"><a href="assets/wind-terrain-cable-routing.png"><img src="assets/wind-terrain-cable-routing.png" alt="Wind turbines and collection cable route on 3D sample terrain"></a><figcaption>Wind terrain and collection cable route</figcaption></figure>
+      </details>
+    </div>
     <div class="home-solutions">
       <div class="home-section-head">
         <div><span class="home-kicker">Solutions</span><h2>Explore by energy system</h2></div>
@@ -560,7 +580,7 @@
   <script src="results-data.js"></script>
   <script src="script.js?v=7"></script>
   <script src="terrain.js"></script>
-  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js"></script><script src="media-gallery.js"></script>
+  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script>
 </body>
 </html>
 

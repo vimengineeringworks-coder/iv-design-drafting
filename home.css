@@ -124,3 +124,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #198765;outline-offset:3p
 .media-viewer button{border:1px solid #a8c1b4;border-radius:7px;padding:9px 13px;background:white;color:#164638;cursor:pointer;white-space:nowrap}
 .media-viewer button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){.media-grid{grid-template-columns:1fr}.viewer-bottom{flex-wrap:wrap}.viewer-bottom p{order:-1;width:100%}}
+.wind-terrain-panel{overflow:hidden;border:1px solid #b9d1c5;border-radius:14px;background:#e7f2f3}
+.wind-terrain-toolbar,.wind-terrain-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#fff}
+.wind-terrain-toolbar button{border:1px solid #b8cfc2;border-radius:7px;background:#fff;color:#183c32;padding:8px 13px;cursor:pointer}
+.wind-terrain-toolbar button[aria-pressed=true]{background:#16483b;color:#fff}
+.wind-terrain-toolbar label{display:flex;align-items:center;gap:6px;color:#234c40;font-size:14px}
+#windTerrain{display:block;width:100%;height:clamp(310px,43vw,520px);touch-action:pan-y;cursor:grab}
+#windTerrain:active{cursor:grabbing}
+.wind-terrain-legend{font-size:13px;color:#34574a}
+.wind-terrain-legend span{display:flex;align-items:center;gap:7px}
+.wind-terrain-legend i{display:inline-block;width:15px;height:10px;border-radius:2px}
+.wind-route-key{background:#efb923;border:1px solid #76500b}
+.wind-turbine-key{background:#fff;border:1px solid #48646b}
+.wind-grid-key{background:#456174}
+.wind-terrain-note{font-size:13px;color:#496363}
