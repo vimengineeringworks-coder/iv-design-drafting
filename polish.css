@@ -79,3 +79,31 @@ header .nav-links a[aria-current="page"] { box-shadow: 0 2px #16815d; }
     margin-top: 6px;
   }
 }
+
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-card,.location-terrain{min-width:0;background:#fff;border:1px solid #cbdacf;border-radius:12px;padding:18px}
+.guide-card small{color:#356756;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.guide-card h3{margin:7px 0;color:#173831}.guide-card p{color:#496363}
+.guide-card>a{color:#16483b;font-weight:650}
+.guide-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.guide-images figure{margin:0;min-width:0}.guide-images figure:first-child{grid-column:1/-1}
+.guide-images img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#e6eee8;border-radius:7px}
+.guide-images figcaption{font-size:12px;color:#496363}
+.faq-tools,.terrain-location-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:14px 0}
+.faq-tools input,.terrain-location-form :is(input,select){border:1px solid #a8bfb3;border-radius:7px;padding:10px;background:#fff;color:#173831;font:inherit;min-width:0}
+.faq-tools button,.terrain-location-form button,.location-controls button{border:1px solid #a8bfb3;border-radius:7px;padding:10px 14px;background:#fff;color:#16483b;font:inherit;font-weight:650;cursor:pointer}
+.faq-guide{display:grid;gap:10px;max-width:900px}
+.faq-group,.faq-answer,.sample-terrain{border:1px solid #cbdacf;border-radius:9px;background:#fff;overflow:hidden}
+.faq-group>summary,.faq-answer>summary,.sample-terrain>summary{padding:13px 16px;cursor:pointer;font-weight:650;color:#173831}
+.faq-group>summary{background:#e6efe8}
+.faq-answers{display:grid;gap:6px;padding:10px}
+.faq-answer p{margin:0;padding:0 16px 14px;color:#38564e;line-height:1.55}
+.location-terrain{margin-bottom:16px}
+.terrain-location-form label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.location-canvas-wrap{position:relative;background:radial-gradient(ellipse at 50% 20%,#e4f1eb,#bbd4c7);border-radius:10px;overflow:hidden}
+#locationLand{display:block;width:100%;height:clamp(270px,45vw,530px);cursor:grab;touch-action:pan-y}
+.terrain-compass{position:absolute;right:16px;top:12px;color:#284c3c;font-weight:700;pointer-events:none}
+.location-controls{padding:10px 0}.location-controls label{color:#234c40}
+#locationStatus{font-size:14px;color:#25483e;font-weight:600}
+.sample-terrain>summary{background:#e6efe8}
+@media(max-width:700px){.guide-grid{grid-template-columns:1fr}.terrain-location-form label{flex:1 1 135px}.faq-tools input{width:100%}.location-terrain{padding:12px}}

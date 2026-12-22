@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Illustrative tender screening results">
+  <rect width="800" height="440" fill="#e8f0ea"/>
+  <rect x="24" y="24" width="752" height="392" rx="12" fill="#fff" stroke="#b6ccc0"/>
+  <path d="M36 24h728q12 0 12 12v54H24V36q0-12 12-12" fill="#123e37"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="48" y="64" font-size="22" font-weight="700" fill="#fff">Tender screening · Evidence matrix</text>
+    <text x="48" y="123" font-size="15" fill="#496363">Synthetic sample · 2 extracted evidence rows</text>
+    <rect x="48" y="145" width="704" height="38" rx="5" fill="#e4efe8"/>
+    <g fill="#193d34" font-size="14" font-weight="700">
+      <text x="62" y="169">Evidence ID</text><text x="207" y="169">Requirement</text><text x="558" y="169">Value</text><text x="665" y="169">Status</text>
+    </g>
+    <g font-size="15" fill="#243d36">
+      <text x="62" y="217">E00001</text><text x="207" y="217">Solar PV minimum capacity</text><text x="558" y="217">10 MWp</text><text x="665" y="217">Pending</text>
+      <text x="62" y="273">E00002</text><text x="207" y="273">Battery usable capacity</text><text x="558" y="273">20 MWh</text><text x="665" y="273">Pending</text>
+    </g>
+    <path d="M48 237h704M48 293h704" stroke="#d8e4dc"/>
+    <text x="48" y="332" font-size="15" fill="#496363">Source page 1 · Review original clauses and amendments.</text>
+    <text x="48" y="384" font-size="13" fill="#496363">Illustrative rendering of a local screening test output.</text>
+  </g>
+</svg>

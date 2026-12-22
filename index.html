@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="assets/iv_logo.png" />
   <link rel="stylesheet" href="styles.css?v=8" />
   <link rel="stylesheet" href="home.css?v=3" />
-  <link rel="stylesheet" href="polish.css?v=2" />
+  <link rel="stylesheet" href="polish.css?v=3" />
 </head>
 <body>
   <header>
@@ -120,7 +120,7 @@
         </a>
       </div>
       <div class="home-more">
-        <span>More engineering tools</span>
+        <span>More engineering tools</span> <a href="#software-guide">Software guide ↗</a> <a href="#faq">FAQs ↗</a>
         <a href="#solution-hybrid">Hybrid systems ↗</a><a href="#solution-civil">Civil works ↗</a><a href="#standards">Standards &amp; calculations ↗</a>
       </div>
       <p class="result-note">Visuals include software screenshots and illustrative sample diagrams. <a href="#charts">Review results and assumptions →</a></p>
@@ -394,7 +394,27 @@
       <div id="sheetScroll" tabindex="0"><img id="fullSheet" alt=""></div>
     </dialog>
   </section>
-  <section id="terrain"><div class="container"><article id="terrainBox">
+  <section id="terrain"><div class="container">
+      <article class="location-terrain">
+        <div class="section-hdr"><h2>Explore real-world terrain</h2><p>Choose a location or enter coordinates to inspect an elevation-based 3D surface.</p></div>
+        <form id="terrainLocationForm" class="terrain-location-form">
+          <label>Example location<select id="terrainPreset"><option value="">Custom coordinates</option><option value="10.0909,77.0595">Munnar, India</option><option value="11.4102,76.6950">Nilgiris, India</option><option value="26.9157,70.9083">Jaisalmer, India</option></select></label>
+          <label>Latitude<input id="terrainLat" type="number" min="-85" max="85" step="any" value="10.0909" required></label>
+          <label>Longitude<input id="terrainLon" type="number" min="-180" max="180" step="any" value="77.0595" required></label>
+          <button type="submit">Load terrain</button>
+        </form>
+        <div class="location-canvas-wrap"><canvas id="locationLand" aria-label="Interactive elevation terrain. Use the controls to rotate and tilt."></canvas><span class="terrain-compass">N ↑</span></div>
+        <div class="terrain-controls location-controls">
+          <label>Rotate<input id="locationAz" type="range" min="-180" max="180" value="-32"></label>
+          <label>Tilt<input id="locationTilt" type="range" min="20" max="80" value="40"></label>
+          <label>Zoom<input id="locationZoom" type="range" min="70" max="180" value="100"></label>
+          <label>Height scale<select id="locationScale"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+          <button type="button" id="locationReset">Reset view</button>
+        </div>
+        <p id="locationStatus" role="status" aria-live="polite">Load a location to view elevation data.</p>
+        <p class="source-note">Elevation data from <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a> and <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Tilezen source credits</a>. Surface colours are shaded by elevation. Coverage and resolution vary. Use a field survey for engineering design.</p>
+      </article>
+      <details class="sample-terrain"><summary>Previous site terrain sample</summary><article id="terrainBox">
         <div class="terrain-top"><h3>Sample terrain elevation</h3><button id="resetTerrain">Reset view</button></div>
         <canvas id="land" aria-label="3D elevation mesh. Drag to rotate and tilt, or use the controls below."></canvas>
         <div class="legend3d"><span>327 m</span><i></i><span>393 m</span><b>◇ Approximate site area</b></div>
@@ -405,7 +425,7 @@
           <label>Height scale<select id="relief"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
           <label><input id="iso" type="checkbox" checked> 10 m contours</label>
         </div>
-      </article>
+      </article></details>
       <p class="source-note">Drag to rotate and tilt. The 25 × 25 elevation grid covers the site and surrounding land. Gold outlines mark the site at grid resolution. Source — Open-Meteo elevation data, approximately 30 m spacing. Preliminary terrain for planning only. A field survey is required for grading.</p>
       </div></section><section id="charts"><div class="container"><h2>Design and simulation results</h2>
         <article style="background:#102b46;color:white;border-radius:14px;padding:18px 22px;margin-bottom:18px">
@@ -519,30 +539,18 @@
       <div class="license-contact"><a class="btn-primary" href="#demo">Request Demo</a></div>
     </div>
   </section>
+  <section id="software-guide"><div class="container">
+    <div class="section-hdr"><h2>Engineering software guide</h2><p>Explore workflows and sample outputs. Select an image to enlarge it.</p></div>
+    <div id="softwareGuide" class="guide-grid"></div>
+  </div></section>
   <section id="faq">
     <div class="container">
       <div class="section-hdr">
-        <h2>Technical Architecture &amp; Deployment FAQ</h2>
-        <p>Everything EPC teams and developers ask before deploying IV DESIGN &amp; DRAFTING.</p>
+        <h2>Software questions and answers</h2>
+        <p>Browse by software or search for a topic.</p>
       </div>
-      <div class="faq-grid">
-        <div class="faq-card">
-          <h4>Does it work offline without internet?</h4>
-          <p>Yes. All calculation engines, 8760 simulations, AutoCAD DXF/SLD exporters, PDF reports, and the SQLite equipment database run 100% offline. Internet is only used when fetching NASA POWER / PVGIS meteo or nearby grid substation data.</p>
-        </div>
-        <div class="faq-card">
-          <h4>Can I import my own .PAN, .OND, TMY3, or .EPW files?</h4>
-          <p>Yes. Batch-import folders of PVsyst .PAN/.OND files into the local database, and load TMY3, Solcast, Meteonorm CSV, or EnergyPlus .EPW hourly weather files directly from the Project menu.</p>
-        </div>
-        <div class="faq-card">
-          <h4>How does Wind + Solar + BESS synchronization work?</h4>
-          <p>Solar 8760 and Wind 8760 hourly profiles combine behind a shared Grid POI limit and evacuation line loss model, charging/discharging BESS to recover curtailment and feeding Year 1–25 net MWh directly into CAPEX/RESCO IRR.</p>
-        </div>
-        <div class="faq-card">
-          <h4>Which CAD &amp; power-system tools are supported?</h4>
-          <p>Exports R2010 DXF with A1 Paper-Space + AutoLISP (IVFORMAT / IVPLOTPDF) for AutoCAD/BricsCAD/ZWCAD, COLLADA/OBJ/Ruby for Trimble SketchUp, and JSON/CSV bus models for ETAP &amp; DIgSILENT PowerFactory.</p>
-        </div>
-      </div>
+      <div class="faq-tools"><label for="faqSearch">Search FAQs</label><input id="faqSearch" type="search" placeholder="Try DXF, login or voltage"><button id="faqExpand" type="button">Expand all</button><button id="faqCollapse" type="button">Collapse all</button><span id="faqCount" aria-live="polite"></span></div>
+      <div id="faqGuide" class="faq-guide"></div>
     </div>
   </section>
 
@@ -598,7 +606,7 @@
   <script src="finance-model.js?v=1"></script>
   <script src="script.js?v=9"></script>
   <script src="terrain.js"></script>
-  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js?v=2"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script>
+  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js?v=3"></script><script src="software-guide.js?v=1"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script><script src="location-terrain.js?v=1"></script>
 </body>
 </html>
 
