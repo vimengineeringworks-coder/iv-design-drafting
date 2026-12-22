@@ -37,3 +37,45 @@ header .nav-links a[aria-current="page"] { box-shadow: 0 2px #16815d; }
   .home-card { transition: none; }
   .home-card:hover { transform: none; }
 }
+
+/* Readable navigation on tablets and phones */
+@media (max-width: 1120px) {
+  header #menuButton {
+    color: #173c36;
+    background: #ffffff;
+    border: 1px solid #71958a;
+    min-height: 44px;
+    font-weight: 650;
+  }
+  header #menuButton[aria-expanded="true"] {
+    color: #ffffff;
+    background: #123e37;
+    border-color: #123e37;
+  }
+  header #navLinks {
+    background: #102b4b;
+    border: 1px solid #355371;
+    border-radius: 0 0 0 12px;
+  }
+  header #navLinks a {
+    color: #f1f5f9;
+    border-radius: 6px;
+    padding: 12px;
+    white-space: normal;
+  }
+  header #navLinks a:hover,
+  header #navLinks a[aria-current="page"] {
+    color: #a5f3fc;
+    background: #1e405f;
+  }
+  header #navLinks a:focus-visible,
+  header #menuButton:focus-visible {
+    outline: 2px solid #16a3c7;
+    outline-offset: 2px;
+  }
+  header #navLinks .btn-nav {
+    color: #ffffff;
+    background: #16483b;
+    margin-top: 6px;
+  }
+}
