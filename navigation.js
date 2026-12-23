@@ -1,7 +1,7 @@
 (() => {
   const get = id => document.getElementById(id);
   const groups = {
-    studios: {studios:'Products','software-guide':'Software guide',features:'Feature finder',workflow:'PV workflow','structure-release':'Structure design','cad-test-results':'CAD results'},
+    studios: {studios:'Products','software-guide':'Software guide',features:'Feature finder',workflow:'PV workflow','structure-release':'Structure design','cad-test-results':'CAD results','cad-sample-gallery':'CAD samples'},
     results: {charts:'Results',drawings:'Drawings',layout3d:'3D PV layout',terrain:'3D terrain',roi:'Returns'},
     toolkit: {toolkit:'Calculators',deliverables:'Exports'},
     standards: {standards:'Standards & calculations',pricing:'Deployment',faq:'Support FAQ'}
