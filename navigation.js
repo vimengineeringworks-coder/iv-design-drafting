@@ -20,7 +20,7 @@
     while(details.nextSibling) details.append(details.nextSibling);
   }
   document.querySelectorAll('.studio-card,.faq-card,#catalog article').forEach(item=>{
-    collapse(item,item.querySelector('h3,h4'),item.parentElement.className || 'catalog');
+    collapse(item,item.querySelector('h2,h3,h4'),item.parentElement.className || 'catalog');
   });
   const productGrid=document.querySelector('.studios-grid');
   for(const id of ['bess','wind','pv-layout'])productGrid.prepend(get(id));
@@ -31,7 +31,7 @@
       link.href='#demo';link.textContent='Request a demo';
       const li=document.createElement('li');li.append(link);card.querySelector('ul').append(li);
     }
-    link.onclick=()=>{ get('demoFocus').value=card.dataset.focus || card.querySelector('summary').textContent;get('draft').hidden=true; };
+    link.onclick=()=>{ get('demoFocus').value=card.dataset.focus || card.querySelector('summary').textContent;get('demoStatus').textContent=''; };
   }
   function route(){
     const hash = location.hash.slice(1);
@@ -75,6 +75,9 @@
   window.addEventListener('hashchange',route);
   document.addEventListener('click',e=>{
     const link=e.target.closest('a[href^="#"]');
+    if(link && link.hash==='#main-content'){
+      e.preventDefault();get('main-content').focus();get('main-content').scrollIntoView();return;
+    }
     if(link && link.hash===location.hash){e.preventDefault();route()}
   });
   route();

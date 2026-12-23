@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore IV Design &amp; Drafting renewable engineering software for solar PV, wind, battery storage, structures and substations." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>IV DESIGN &amp; DRAFTING — Solar PV, Wind, BESS &amp; Hybrid Engineering Software</title>
   <link rel="icon" type="image/png" href="assets/iv_logo.png" />
   <link rel="stylesheet" href="styles.css?v=8" />
   <link rel="stylesheet" href="home.css?v=3" />
-  <link rel="stylesheet" href="polish.css?v=3" />
+  <link rel="stylesheet" href="polish.css?v=4" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="#home" class="brand">
-        <span class="brand-logo-wrap"><img src="assets/iv_logo.png" alt="IV Design &amp; Drafting Logo" class="brand-logo" /></span>
+        <span class="brand-logo-wrap"><picture class="asset-picture"><source srcset="assets/iv_logo.webp" type="image/webp"><img width="226" height="140" loading="eager" src="assets/iv_logo.png" alt="IV Design &amp; Drafting Logo" class="brand-logo" /></picture></span>
         <span class="brand-text">
           <strong>IV DESIGN &amp; DRAFTING</strong>
           <span>Renewable Engineering Suite</span>
@@ -30,7 +33,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
   <section id="home">
     <div class="home-hero">
       <div class="home-hero-inner">
@@ -44,7 +47,7 @@
           </div>
         </div>
         <figure class="home-art home-solar-art">
-          <img src="assets/solar-plant-hero.png" alt="3D solar power plant result showing PV arrays, service roads and electrical infrastructure on terrain">
+          <picture class="asset-picture"><source srcset="assets/solar-plant-hero.webp" type="image/webp"><img width="1120" height="680" loading="eager" fetchpriority="high" src="assets/solar-plant-hero.png" alt="3D solar power plant result showing PV arrays, service roads and electrical infrastructure on terrain"></picture>
           <figcaption><span><i></i> Solar plant · 3D result</span><button type="button" id="openPlant">Play 3D walkthrough ▶</button><a href="#terrain">Terrain tools ↗</a></figcaption>
         </figure>
       </div>
@@ -55,16 +58,18 @@
       </div>
       <div class="media-grid">
         <article class="media-card">
-          <video controls playsinline preload="none" poster="assets/solar-3d-poster.png" aria-label="Illustrative 3D solar power plant animation">
+          <video width="960" height="540" controls playsinline preload="none" poster="assets/solar-3d-poster.png" aria-label="Illustrative 3D solar power plant animation">
+            <source src="assets/solar-3d.webm" type="video/webm">
             <source src="assets/solar-3d.mp4" type="video/mp4">
           </video>
-          <div><span class="home-kicker">Solar PV</span><h3>Solar power plant design</h3><p>Explore the array arrangement and service roads in an illustrative 3D scene.</p></div>
+          <div><span class="home-kicker">Solar PV</span><h3>Solar power plant design</h3><p>Silent animation showing a rotating view of solar panel rows and the service roads between array blocks.</p></div>
         </article>
         <article class="media-card">
-          <video controls playsinline preload="none" poster="assets/wind-3d-poster.png" aria-label="Illustrative 3D wind farm animation">
+          <video width="960" height="540" controls playsinline preload="none" poster="assets/wind-3d-poster.png" aria-label="Illustrative 3D wind farm animation">
+            <source src="assets/wind-3d.webm" type="video/webm">
             <source src="assets/wind-3d.mp4" type="video/mp4">
           </video>
-          <div><span class="home-kicker">Wind</span><h3>Wind farm design</h3><p>View turbine placement and rotor movement across a sample terrain scene.</p></div>
+          <div><span class="home-kicker">Wind</span><h3>Wind farm design</h3><p>Silent animation showing turbine positions, rotating blades and access routes across a sample site.</p></div>
         </article>
       </div>
     </div>
@@ -85,7 +90,7 @@
       </div>
       <p class="wind-terrain-note">Illustrative routing over the site's sample elevation grid. Cable corridors and turbine positions require survey and electrical verification. Drag to rotate the 3D view.</p>
       <details class="ga-result-detail"><summary>View the wind routing image</summary>
-        <figure data-gallery="wind"><a href="assets/wind-terrain-cable-routing.png"><img src="assets/wind-terrain-cable-routing.png" alt="Wind turbines and collection cable route on 3D sample terrain"></a><figcaption>Wind terrain and collection cable route</figcaption></figure>
+        <figure data-gallery="wind"><a href="assets/wind-terrain-cable-routing.png"><picture class="asset-picture"><source srcset="assets/wind-terrain-cable-routing.webp" type="image/webp"><img width="1124" height="520" loading="lazy" fetchpriority="low" src="assets/wind-terrain-cable-routing.png" alt="Wind turbines and collection cable route on 3D sample terrain"></picture></a><figcaption>Wind terrain and collection cable route</figcaption></figure>
       </details>
     </div>
     <div class="home-solutions">
@@ -95,27 +100,27 @@
       </div>
       <div class="home-cards">
         <a class="home-card" href="#solution-solar">
-          <img src="assets/solar-plan.svg" alt="Solar PV layout from the software sample test">
+          <img width="1200" height="848" loading="lazy" fetchpriority="low" src="assets/solar-plan.svg" alt="Solar PV layout from the software sample test">
           <div><span class="home-kicker">01 / Solar</span><h3>Solar PV design <b>↗</b></h3><p>Array placement, row spacing, shading and site layouts.</p></div>
         </a>
         <a class="home-card" href="#solution-wind">
-          <img src="assets/wind-plan.svg" alt="Wind turbine positions from the software sample test">
+          <img width="1200" height="848" loading="lazy" fetchpriority="low" src="assets/wind-plan.svg" alt="Wind turbine positions from the software sample test">
           <div><span class="home-kicker">02 / Wind</span><h3>Wind farm design <b>↗</b></h3><p>Turbine siting, wake assessment and annual production.</p></div>
         </a>
         <a class="home-card" href="#solution-bess">
-          <img src="assets/storage-plan.svg" alt="Battery sizing from the software sample test">
+          <img width="1200" height="848" loading="lazy" fetchpriority="low" src="assets/storage-plan.svg" alt="Battery sizing from the software sample test">
           <div><span class="home-kicker">03 / Storage</span><h3>Battery storage <b>↗</b></h3><p>Capacity sizing, dispatch and balance of plant.</p></div>
         </a>
         <a class="home-card" href="#solution-ga">
-          <img src="assets/structure-ga-result.png" loading="lazy" alt="Generated solar structure general arrangement drawing">
+          <picture class="asset-picture"><source srcset="assets/structure-ga-result.webp" type="image/webp"><img width="2000" height="1400" loading="lazy" fetchpriority="low" src="assets/structure-ga-result.png" alt="Generated solar structure general arrangement drawing"></picture>
           <div><span class="home-kicker">04 / Structures</span><h3>GA structure design <b>↗</b></h3><p>General arrangements, framing and drawing sheets.</p></div>
         </a>
         <a class="home-card" href="#solution-substation">
-          <img src="assets/ht_mv_sld.svg" loading="lazy" alt="High and medium voltage substation single-line diagram">
+          <img width="2384" height="1684" loading="lazy" fetchpriority="low" src="assets/ht_mv_sld.svg" alt="High and medium voltage substation single-line diagram">
           <div><span class="home-kicker">05 / Electrical</span><h3>Substation design <b>↗</b></h3><p>Single-line diagrams, equipment and electrical schedules.</p></div>
         </a>
         <a class="home-card" href="#cad-test-results">
-          <img src="assets/cad-layout-workspace.png" loading="lazy" alt="PV CAD layout workspace with rooftop design checks">
+          <picture class="asset-picture"><source srcset="assets/cad-layout-workspace.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-layout-workspace.png" alt="PV CAD layout workspace with rooftop design checks"></picture>
           <div><span class="home-kicker">06 / CAD</span><h3>CAD layout preparation <b>↗</b></h3><p>Rooftop layouts, design checks and drawing exports.</p></div>
         </a>
       </div>
@@ -125,20 +130,20 @@
       </div>
       <p class="result-note">Visuals include software screenshots and illustrative sample diagrams. <a href="#charts">Review results and assumptions →</a></p>
     </div>
-    <dialog id="plantDialog" aria-label="Animated solar plant"><button id="closePlant">Close ×</button><img id="plantImage" src="assets/iv_3d_view_demo.gif" alt="Animated 3D solar plant layout"></dialog>
+    <dialog id="plantDialog" aria-label="Animated solar plant"><button id="closePlant">Close ×</button><picture class="asset-picture"><source srcset="assets/iv_3d_view_demo.webp" type="image/webp"><img width="1120" height="680" loading="lazy" fetchpriority="low" id="plantImage" src="assets/iv_3d_view_demo.gif" alt="Animated 3D solar plant layout"></picture></dialog>
   </section>
   <section id="structure-release">
     <div class="home-solutions">
       <span class="home-kicker">Software spotlight</span>
-      <h2>IV Structure Design and Drafting</h2>
+      <h1>IV Structure Design and Drafting</h1>
       <p>Explore automated structural FEA and GA CAD workflows for ground-mounted solar structures. Review 3D models, load overlays and drawing sheet previews in version 4.5.0.</p>
       <div class="home-cards" data-gallery="structure">
-        <figure><img src="assets/structure-overview.png" alt="Ground-mount solar structure in the 3D viewer"><figcaption>3D structure overview</figcaption></figure>
-        <figure><img src="assets/structure-detail.png" alt="Solar mounting structure framing detail"><figcaption>Structural framing detail</figcaption></figure>
-        <figure><img src="assets/structure-sheets.png" alt="General arrangement drawing sheet preview"><figcaption>General arrangement sheet preview</figcaption></figure>
+        <figure><picture class="asset-picture"><source srcset="assets/structure-overview.webp" type="image/webp"><img width="1024" height="640" loading="lazy" fetchpriority="low" src="assets/structure-overview.png" alt="Ground-mount solar structure in the 3D viewer"></picture><figcaption>3D structure overview</figcaption></figure>
+        <figure><picture class="asset-picture"><source srcset="assets/structure-detail.webp" type="image/webp"><img width="1024" height="658" loading="lazy" fetchpriority="low" src="assets/structure-detail.png" alt="Solar mounting structure framing detail"></picture><figcaption>Structural framing detail</figcaption></figure>
+        <figure><picture class="asset-picture"><source srcset="assets/structure-sheets.webp" type="image/webp"><img width="1024" height="590" loading="lazy" fetchpriority="low" src="assets/structure-sheets.png" alt="General arrangement drawing sheet preview"></picture><figcaption>General arrangement sheet preview</figcaption></figure>
       </div>
         <details class="ga-result-detail"><summary>View previous GA design result</summary>
-          <figure data-gallery="structure"><a href="assets/structure-ga-result.svg" target="_blank" rel="noopener"><img src="assets/structure-ga-result.png" alt="Generated structural general arrangement drawing"></a><figcaption>Generated GA drawing · 15° tilt · 39 m/s wind input</figcaption></figure>
+          <figure data-gallery="structure"><a href="assets/structure-ga-result.svg" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/structure-ga-result.webp" type="image/webp"><img width="2000" height="1400" loading="lazy" fetchpriority="low" src="assets/structure-ga-result.png" alt="Generated structural general arrangement drawing"></picture></a><figcaption>Generated GA drawing · 15° tilt · 39 m/s wind input</figcaption></figure>
           <p>The example reported a maximum utilisation of 0.593 and a foundation PASS. Site-specific structural and foundation checks require independent engineering review.</p>
         </details>
       <p>Demonstration models require project-specific engineering verification.</p>
@@ -156,7 +161,7 @@
           <p id="solutionIntro"></p>
           <div class="home-actions"><a class="home-primary" href="#demo" id="solutionDemo">Request a walkthrough ↗</a><a class="home-secondary" id="solutionOutput" href="#drawings">Inspect sample output →</a></div>
         </div>
-        <figure class="solution-preview"><button id="solutionZoom" type="button" aria-label="Enlarge sample output"><img id="solutionImage" alt=""></button><figcaption id="solutionCaption"></figcaption></figure>
+        <figure class="solution-preview"><button id="solutionZoom" type="button" aria-label="Enlarge sample output"><img width="1200" height="800" loading="lazy" fetchpriority="low" id="solutionImage" alt=""></button><figcaption id="solutionCaption"></figcaption></figure>
       </div>
       <div class="solution-details">
         <article><h2>Design workflow</h2><ol id="solutionSteps"></ol></article>
@@ -165,7 +170,7 @@
       <nav id="solutionNav" class="solution-nav" aria-label="Other solutions"></nav>
       <p id="solutionLayoutLink" hidden><a href="#layout3d">Explore the interactive 3D PV layout →</a></p>
     </div>
-    <dialog id="solutionViewer" aria-label="Enlarged demonstration output"><button type="button" onclick="document.getElementById('solutionViewer').close()">Close ×</button><img id="solutionFullImage" alt=""></dialog>
+    <dialog id="solutionViewer" aria-label="Enlarged demonstration output"><button type="button" onclick="document.getElementById('solutionViewer').close()">Close ×</button><img width="1200" height="800" loading="lazy" fetchpriority="low" id="solutionFullImage" alt=""></dialog>
   </section>
   <section id="layout3d" hidden>
     <div class="solution-shell">
@@ -189,14 +194,14 @@
           <summary><strong>CAD Layout Preparation — software results</strong></summary>
           <p class="cad-launch"><a class="btn-primary" href="https://cad.ivdesign.in/" target="_blank" rel="noopener">Open CAD Software ↗</a></p>
           <div class="home-cards" data-gallery="cad">
-            <figure><a href="assets/cad-layout-workspace.png" target="_blank" rel="noopener"><img src="assets/cad-layout-workspace.png" alt="CAD layout workspace showing rooftop PV arrays, obstacles and design checks"></a><figcaption>Rooftop PV layout and design checks</figcaption></figure>
-            <figure><a href="assets/cad-layout-3d.png" target="_blank" rel="noopener"><img src="assets/cad-layout-3d.png" alt="3D solar layout showing rooftop modules and HVAC obstacles"></a><figcaption>3D solar layout and shading view</figcaption></figure>
+            <figure><a href="assets/cad-layout-workspace.png" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/cad-layout-workspace.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-layout-workspace.png" alt="CAD layout workspace showing rooftop PV arrays, obstacles and design checks"></picture></a><figcaption>Rooftop PV layout and design checks</figcaption></figure>
+            <figure><a href="assets/cad-layout-3d.png" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/cad-layout-3d.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-layout-3d.png" alt="3D solar layout showing rooftop modules and HVAC obstacles"></picture></a><figcaption>3D solar layout and shading view</figcaption></figure>
           </div>
           <details class="ga-result-detail"><summary>Additional 3D views and single-line diagram</summary>
             <div class="home-cards cad-extra-views" data-gallery="cad">
-              <figure><a href="assets/cad-rooftop-3d.png" target="_blank" rel="noopener"><img src="assets/cad-rooftop-3d.png" alt="Rooftop PV model with a highlighted staircase headroom"></a><figcaption>Rooftop model with staircase obstruction</figcaption></figure>
-              <figure><a href="assets/cad-roof-3d.png" target="_blank" rel="noopener"><img src="assets/cad-roof-3d.png" alt="Long roof PV model in 3D daylight view"></a><figcaption>Long roof PV layout in 3D</figcaption></figure>
-              <figure><a href="assets/cad-sld.png" target="_blank" rel="noopener"><img src="assets/cad-sld.png" alt="Commercial rooftop PV single-line diagram with inverters and grid connection"></a><figcaption>Commercial rooftop PV single-line diagram</figcaption></figure>
+              <figure><a href="assets/cad-rooftop-3d.png" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/cad-rooftop-3d.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-rooftop-3d.png" alt="Rooftop PV model with a highlighted staircase headroom"></picture></a><figcaption>Rooftop model with staircase obstruction</figcaption></figure>
+              <figure><a href="assets/cad-roof-3d.png" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/cad-roof-3d.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-roof-3d.png" alt="Long roof PV model in 3D daylight view"></picture></a><figcaption>Long roof PV layout in 3D</figcaption></figure>
+              <figure><a href="assets/cad-sld.png" target="_blank" rel="noopener"><picture class="asset-picture"><source srcset="assets/cad-sld.webp" type="image/webp"><img width="1191" height="919" loading="lazy" fetchpriority="low" src="assets/cad-sld.png" alt="Commercial rooftop PV single-line diagram with inverters and grid connection"></picture></a><figcaption>Commercial rooftop PV single-line diagram</figcaption></figure>
             </div>
           </details>
         <p>Automated checks passed 11 of 11 tests. The TypeScript production build completed successfully. Lint completed with warnings.</p>
@@ -207,24 +212,24 @@
   <section id="studios">
     <div class="container">
       <div class="section-hdr">
-        <h2>Engineering software</h2>
+        <h1>Engineering software</h1>
         <p>Select a product to see design tasks and outputs.</p>
       </div>
       <div class="studios-grid">
         <div class="studio-card" id="pv-layout">
-          <h3>PV Layout</h3><p>Lay out ground-mounted and rooftop arrays.</p>
+          <h2>PV Layout</h2><p>Lay out ground-mounted and rooftop arrays.</p>
           <ul><li>Set the site boundary, setbacks, table dimensions and row pitch.</li><li>Check module counts, available capacity and shading.</li><li><a href="#solar-sheet">Inspect the 362-table sample plan</a></li></ul>
         </div>
         <div class="studio-card" id="ga-structure">
-          <h3>GA Structure Design</h3><p>Prepare general arrangements for solar mounting structures.</p>
+          <h2>GA Structure Design</h2><p>Prepare general arrangements for solar mounting structures.</p>
           <ul><li>Review module orientation, table geometry and tilt.</li><li>Coordinate support positions with the PV layout and civil drawings.</li><li><a href="#demo">Request a structural GA walkthrough</a></li></ul>
         </div>
         <div class="studio-card" id="substation">
-          <h3>Substation Design</h3><p>Coordinate transformers, switchgear and grid connections.</p>
+          <h2>Substation Design</h2><p>Coordinate transformers, switchgear and grid connections.</p>
           <ul><li>Compare transformer ratings, derating, losses and standby capacity.</li><li>Review fault levels, protection, earthing and cable schedules.</li><li><a href="#grid-sheet">View the 33 kV switchboard drawing</a></li></ul>
         </div>
         <div class="studio-card">
-          <h3>Grid-Connected Solar PV Studio</h3>
+          <h2>Grid-Connected Solar PV Studio</h2>
           <p>8-stage guided workflow with synchronized 13-tab simulation dashboard.</p>
           <ul>
             <li>pvlib 8760h Perez irradiance + TMY3 / EPW / Solcast / Meteonorm importer</li>
@@ -235,7 +240,7 @@
         </div>
 
         <div class="studio-card wind" id="wind" data-focus="Wind Farm Design">
-          <h3>Wind Farm Design</h3>
+          <h2>Wind Farm Design</h2>
           <p>End-to-end wind farm sizing with design checks against selected criteria.</p>
           <ul>
             <li>NASA POWER 50 m wind fetch, hub-height shear &amp; ISO air density correction</li>
@@ -246,7 +251,7 @@
         </div>
 
         <div class="studio-card bess" id="bess" data-focus="BESS Design">
-          <h3>BESS Design</h3>
+          <h2>BESS Design</h2>
           <p>AC-coupled, DC-coupled, and hybrid storage with full electrical protection.</p>
           <ul>
             <li>8 operating modes: Peak Shaving, Arbitrage, RTC Firming, Black Start &amp; more</li>
@@ -257,7 +262,7 @@
         </div>
 
         <div class="studio-card hybrid" id="hybrid" data-focus="Solar + Wind + BESS Hybrid &amp; IRR">
-          <h3>Hybrid Systems</h3>
+          <h2>Hybrid Systems</h2>
           <p>Synchronized Solar + Wind + BESS dispatch with project cash-flow estimates.</p>
           <ul>
             <li>Shared Grid POI limit, curtailment capture &amp; HT evacuation line loss deduction</li>
@@ -273,48 +278,48 @@
   <section id="workflow" class="deliv-bg">
     <div class="container">
       <div class="section-hdr">
-        <h2>Complete 8-Stage Solar PV &amp; Civil Engineering Workflow</h2>
+        <h1>Complete 8-Stage Solar PV &amp; Civil Engineering Workflow</h1>
         <p>Every stage is locked and synchronized across all 13 simulation tabs, CAD layouts, SLD, BOQ, and PDF reports.</p>
       </div>
       <div class="stage-grid">
         <div class="stage-card">
           <span class="stage-num">STAGE 1</span>
-          <h4>Site Coordinates &amp; IRR</h4>
+          <h2>Site Coordinates &amp; IRR</h2>
           <p>Lat/Lon, elevation, optimal tilt/azimuth, NASA POWER / PVGIS meteo fetch &amp; GHI resource.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 2</span>
-          <h4>Boundary &amp; Geodesy</h4>
+          <h2>Boundary &amp; Geodesy</h2>
           <p>Import DXF, KMZ, KML, or Shapefile boundaries with automatic UTM zone &amp; area/perimeter calculation.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 3</span>
-          <h4>Equipment &amp; ILR</h4>
+          <h2>Equipment &amp; ILR</h2>
           <p>Select from 968+ PV Modules &amp; 1,984+ Inverters (or batch-import .PAN/.OND) with Target ILR sizing.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 4</span>
-          <h4>Table, Pitch &amp; Strings</h4>
+          <h2>Table, Pitch &amp; Strings</h2>
           <p>Fixed tilt or single-axis tracker, locked row pitch, IEC 62548-1 cold Voc string sizing &amp; inverter qty.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 5</span>
-          <h4>3D DEM &amp; Civil Roads</h4>
+          <h2>3D DEM &amp; Civil Roads</h2>
           <p>Terrain contours, slope heatmaps, 1.5 m road shoulders, automatic table relocation &amp; single-leg piling.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 6</span>
-          <h4>Substation, BESS &amp; POI</h4>
+          <h2>Substation, BESS &amp; POI</h2>
           <p>Multi-winding Dy11-y11 IDT sizing, 25-yr P0/Pk TCO, BESS co-location &amp; nearby Grid POI tracking.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 7</span>
-          <h4>Final Layout &amp; 8760h Sim</h4>
+          <h2>Final Layout &amp; 8760h Sim</h2>
           <p>Collision checks, 13-tab synchronized dashboard, TMY3/EPW import, 360° horizon &amp; P50/P90 yield.</p>
         </div>
         <div class="stage-card">
           <span class="stage-num">STAGE 8</span>
-          <h4>Deliverables &amp; Export Hub</h4>
+          <h2>Deliverables &amp; Export Hub</h2>
           <p>Preview drawing sheets before export. Generate A1 DXF drawings, single-line diagrams, SketchUp models, multi-currency bills of quantities and pile schedules.</p>
         </div>
       </div>
@@ -324,32 +329,32 @@
   <section id="toolkit">
     <div class="container">
       <div class="section-hdr">
-        <h2>Standalone Engineering Toolkit &amp; Unified Equipment Database</h2>
+        <h1>Standalone Engineering Toolkit &amp; Unified Equipment Database</h1>
         <p>Use standalone calculators anytime for quick tender checks — every tool exports a branded A4 PDF calculation sheet.</p>
       </div>
       <div class="toolkit-grid">
         <div class="tool-card">
-          <h4>⚡ Universal AC/DC Cable Loss Engine</h4>
+          <h2>⚡ Universal AC/DC Cable Loss Engine</h2>
           <p>Supports LT &amp; HT voltage ranges, Copper &amp; Aluminum, Armoured &amp; Flexible cores, derating, and voltage drop estimates.</p>
         </div>
         <div class="tool-card">
-          <h4>🔌 Short-Circuit &amp; Earthing Grid</h4>
+          <h2>🔌 Short-Circuit &amp; Earthing Grid</h2>
           <p>Preliminary three-phase fault, earthing and conductor calculations. Verify fault duties, touch and step limits before equipment selection.</p>
         </div>
         <div class="tool-card">
-          <h4>🌩️ Lightning, SPD &amp; String Sizing</h4>
+          <h2>🌩️ Lightning, SPD &amp; String Sizing</h2>
           <p>Review conventional rolling-sphere and early streamer emission methods separately. Check PV cold Voc and MPPT voltage limits.</p>
         </div>
         <div class="tool-card">
-          <h4>🏭 Transformer 25-Yr TCO &amp; Pitch</h4>
+          <h2>🏭 Transformer 25-Yr TCO &amp; Pitch</h2>
           <p>Ranks IDT ratings by CAPEX + 25-year no-load (P0) &amp; load (Pk) losses + winter-solstice Pitch &amp; Shadow calculator.</p>
         </div>
         <div class="tool-card">
-          <h4>🗄️ Unified SQLite Equipment &amp; BOS DB</h4>
+          <h2>🗄️ Unified SQLite Equipment &amp; BOS DB</h2>
           <p>968 PV Modules, 1,984 Inverters, 24 Transformers, 8 BESS, 7 Utility WTGs &amp; 37 BOS items with Auto-Suggestion.</p>
         </div>
         <div class="tool-card">
-          <h4>📐 Topographical Survey &amp; ETAP</h4>
+          <h2>📐 Topographical Survey &amp; ETAP</h2>
           <p>2-Sheet A0 @ 1:500 Topographical Survey DXF export + ETAP / DIgSILENT bus model JSON/CSV export.</p>
         </div>
       </div>
@@ -359,7 +364,7 @@
   <section id="features">
     <div class="container">
       <div class="section-hdr">
-        <h2>Explore the software by task</h2>
+        <h1>Explore the software by task</h1>
         <p>Search across design, simulation and project delivery, or browse the <a href="#toolkit">equipment database and calculators</a>.</p>
       </div>
       <div class="catalog-search">
@@ -374,13 +379,13 @@
   <section id="drawings" class="deliv-bg">
     <div class="container">
       <div class="section-hdr">
-        <h2>Plant layouts, energy flows and electrical drawings</h2>
+        <h1>Plant layouts, energy flows and electrical drawings</h1>
         <p>Sheets 01–05 show separate simulation cases. Sheets 06–10 trace a 12.50 MWp DC / 10 MW AC test plant from strings to grid. All drawings are for demonstration only.</p>
       </div>
       <div class="sheet-browser">
         <div id="sheetChoices" role="group" aria-label="Select a drawing"></div>
         <figure>
-          <button id="enlarge" type="button" aria-label="Enlarge selected drawing"><img id="sheetPreview" alt=""></button>
+          <button id="enlarge" type="button" aria-label="Enlarge selected drawing"><img width="1200" height="800" loading="lazy" fetchpriority="low" id="sheetPreview" alt=""></button>
           <figcaption><p id="sheetNote" aria-live="polite"></p><button type="button" id="viewSheet">View full drawing</button></figcaption>
         </figure>
       </div>
@@ -391,12 +396,12 @@
         <button type="button" id="larger" aria-label="Zoom in">+</button>
         <button type="button" id="closeSheet">Close</button>
       </div>
-      <div id="sheetScroll" tabindex="0"><img id="fullSheet" alt=""></div>
+      <div id="sheetScroll" tabindex="0"><img width="1200" height="800" loading="lazy" fetchpriority="low" id="fullSheet" alt=""></div>
     </dialog>
   </section>
   <section id="terrain"><div class="container">
       <article class="location-terrain">
-        <div class="section-hdr"><h2>Explore real-world terrain</h2><p>Choose a location or enter coordinates to inspect an elevation-based 3D surface.</p></div>
+        <div class="section-hdr"><h1>Explore real-world terrain</h1><p>Choose a location or enter coordinates to inspect an elevation-based 3D surface.</p></div>
         <form id="terrainLocationForm" class="terrain-location-form">
           <label>Example location<select id="terrainPreset"><option value="">Custom coordinates</option><option value="10.0909,77.0595">Munnar, India</option><option value="11.4102,76.6950">Nilgiris, India</option><option value="26.9157,70.9083">Jaisalmer, India</option></select></label>
           <label>Latitude<input id="terrainLat" type="number" min="-85" max="85" step="any" value="10.0909" required></label>
@@ -415,7 +420,7 @@
         <p class="source-note">Elevation data from <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a> and <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Tilezen source credits</a>. Surface colours are shaded by elevation. Coverage and resolution vary. Use a field survey for engineering design.</p>
       </article>
       <details class="sample-terrain"><summary>Previous site terrain sample</summary><article id="terrainBox">
-        <div class="terrain-top"><h3>Sample terrain elevation</h3><button id="resetTerrain">Reset view</button></div>
+        <div class="terrain-top"><h2>Sample terrain elevation</h2><button id="resetTerrain">Reset view</button></div>
         <canvas id="land" aria-label="3D elevation mesh. Drag to rotate and tilt, or use the controls below."></canvas>
         <div class="legend3d"><span>327 m</span><i></i><span>393 m</span><b>◇ Approximate site area</b></div>
         <div class="terrain-controls">
@@ -427,9 +432,9 @@
         </div>
       </article></details>
       <p class="source-note">Drag to rotate and tilt. The 25 × 25 elevation grid covers the site and surrounding land. Gold outlines mark the site at grid resolution. Source — Open-Meteo elevation data, approximately 30 m spacing. Preliminary terrain for planning only. A field survey is required for grading.</p>
-      </div></section><section id="charts"><div class="container"><h2>Design and simulation results</h2>
+      </div></section><section id="charts"><div class="container"><h1>Design and simulation results</h1>
         <article style="background:#102b46;color:white;border-radius:14px;padding:18px 22px;margin-bottom:18px">
-          <h3 style="color:white;margin:0 0 8px">Ground-mounted PV layout</h3>
+          <h2 style="color:white;margin:0 0 8px">Ground-mounted PV layout</h2>
           <p style="color:#cbe6f4;margin:0 0 12px;font-size:14px">Illustrative design · Equipment ratings from the layout model</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px 36px;font-size:14px">
             <div><strong style="font-size:20px;color:#80e6ce">13.084 MWp DC</strong><br>18,172 modules × 720 Wp</div>
@@ -451,24 +456,24 @@
   <section id="deliverables">
     <div class="container">
       <div class="section-hdr">
-        <h2>CAD, 3D &amp; Engineering Deliverables</h2>
+        <h1>CAD, 3D &amp; Engineering Deliverables</h1>
         <p>Export complete engineering packages with one click — formatted for AutoCAD, SketchUp, and lenders.</p>
       </div>
       <div class="deliv-grid">
         <div class="deliv-card">
-          <h4>AutoCAD A1 &amp; AutoLISP</h4>
+          <h2>AutoCAD A1 &amp; AutoLISP</h2>
           <p>Print-ready A1 Paper-Space sheets, ISO title blocks, dimensions, leaders, ACI color legends &amp; IVFORMAT / IVPLOTPDF scripts.</p>
         </div>
         <div class="deliv-card">
-          <h4>3 Interactive 3D Twins</h4>
+          <h2>3 Interactive 3D Twins</h2>
           <p>Standalone Solar+BESS 3D, Wind+BESS 3D (animated rotors), and Unified Hybrid 3D Digital Twins with live engineering HUDs.</p>
         </div>
         <div class="deliv-card">
-          <h4>SLD &amp; Topo Survey</h4>
+          <h2>SLD &amp; Topo Survey</h2>
           <p>Vector A1 Single Line Diagrams (SVG/PDF/DXF) and 2-sheet A0 @ 1:500 Topographical Survey DXF packages.</p>
         </div>
         <div class="deliv-card">
-          <h4>BOQ, 8760 CSV &amp; PDFs</h4>
+          <h2>BOQ, 8760 CSV &amp; PDFs</h2>
           <p>Multi-currency BOQ, AC/DC cable schedules, 8,760-hour IE audit CSVs, and branded ReportLab engineering &amp; IRR PDFs.</p>
         </div>
       </div>
@@ -478,7 +483,7 @@
   <section id="roi">
     <div class="container">
       <div class="section-hdr">
-        <h2>Interactive CAPEX / RESCO Hybrid Preview</h2>
+        <h1>Interactive CAPEX / RESCO Hybrid Preview</h1>
         <p>Test how Solar + Wind + BESS scale and PPA/Retail tariffs shape Project IRR and Host Savings.</p>
       </div>
       <div class="roi-box">
@@ -516,7 +521,7 @@
 
   <section id="standards" class="deliv-bg">
     <div class="container">
-      <h2>Engineering Knowledge Centre</h2>
+      <h1>Engineering Knowledge Centre</h1>
       <div class="kc-tabs" role="group" aria-label="Reference type">
         <button>Calculators</button><button>Standards</button><button>Regulations</button>
       </div>
@@ -535,18 +540,18 @@
   </section>
   <section id="pricing">
     <div class="container">
-      <div class="section-hdr"><h2>Request a software walkthrough</h2><p>Licensing details are being finalized. Explore the software with a guided demonstration.</p></div>
+      <div class="section-hdr"><h1>Request a software walkthrough</h1><p>Licensing details are being finalized. Explore the software with a guided demonstration.</p></div>
       <div class="license-contact"><a class="btn-primary" href="#demo">Request Demo</a></div>
     </div>
   </section>
   <section id="software-guide"><div class="container">
-    <div class="section-hdr"><h2>Engineering software guide</h2><p>Explore workflows and sample outputs. Select an image to enlarge it.</p></div>
+    <div class="section-hdr"><h1>Engineering software guide</h1><p>Explore workflows and sample outputs. Select an image to enlarge it.</p></div>
     <div id="softwareGuide" class="guide-grid"></div>
   </div></section>
   <section id="faq">
     <div class="container">
       <div class="section-hdr">
-        <h2>Software questions and answers</h2>
+        <h1>Software questions and answers</h1>
         <p>Browse by software or search for a topic.</p>
       </div>
       <div class="faq-tools"><label for="faqSearch">Search FAQs</label><input id="faqSearch" type="search" placeholder="Try DXF, login or voltage"><button id="faqExpand" type="button">Expand all</button><button id="faqCollapse" type="button">Collapse all</button><span id="faqCount" aria-live="polite"></span></div>
@@ -557,17 +562,17 @@
   <section id="demo" class="deliv-bg">
     <div class="container">
       <div class="section-hdr">
-        <h2>Request a Live Walkthrough or Trial License</h2>
-        <p>Choose your engineering focus and prepare an email for our team. You can also contact <a href="mailto:meganathan@ivdesign.in">meganathan@ivdesign.in</a> directly.</p>
+        <h1>Request a Live Walkthrough or Trial License</h1>
+        <p>Choose your engineering focus and send a request to our team. You can also contact <a href="mailto:meganathan@ivdesign.in">meganathan@ivdesign.in</a> directly.</p>
       </div>
-      <form id="demoForm" class="contact-form">
+      <form id="demoForm" class="contact-form" method="POST" action="https://formsubmit.co/meganathan@ivdesign.in">
         <div class="contact-grid">
-          <div class="field"><label for="demoName">Full Name</label><input id="demoName" type="text" required placeholder="Your Name" /></div>
-          <div class="field"><label for="demoCompany">Company / Organization</label><input id="demoCompany" type="text" required placeholder="EPC / Developer / Consultant" /></div>
-          <div class="field"><label for="demoEmail">Work Email</label><input id="demoEmail" type="email" required placeholder="you@company.com" /></div>
+          <div class="field"><label for="demoName">Full Name</label><input id="demoName" name="name" type="text" autocomplete="name" required placeholder="Your Name" /></div>
+          <div class="field"><label for="demoCompany">Company / Organization</label><input id="demoCompany" name="company" type="text" autocomplete="organization" required placeholder="EPC / Developer / Consultant" /></div>
+          <div class="field"><label for="demoEmail">Work Email</label><input id="demoEmail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" /></div>
           <div class="field">
             <label for="demoFocus">Primary Focus</label>
-            <select id="demoFocus">
+            <select id="demoFocus" name="focus">
               <option>PV Layout</option><option>GA Structure Design</option><option>Substation Design</option><option>Solar + Wind + BESS Hybrid &amp; IRR</option>
               <option>Utility &amp; C&amp;I Solar PV + CAD</option>
               <option>Wind Farm Design</option><option>BESS Design</option><option>Wind + BESS Design Studio</option>
@@ -576,15 +581,12 @@
           </div>
         </div>
         <label for="demoNotes">Project notes (optional)</label>
-        <textarea id="demoNotes" rows="3" placeholder="Tell us about your typical project MW size or CAD/financial workflow..."></textarea>
-        <p class="form-note">Your details stay in this browser until you send the email from your email app.</p>
-        <button type="submit" class="btn-primary" style="width:100%;">Prepare demo email</button>
-        <div id="draft" hidden>
-          <p role="status">Your request is ready to review. Send it from your email app or copy the text below and email it to meganathan@ivdesign.in.</p>
-          <textarea aria-label="Demo email text" id="draftText" rows="8" readonly></textarea>
-          <div class="draft-actions"><a class="btn-primary" id="openEmail">Open email app</a><button type="button" id="copyDraft">Copy draft</button></div>
-          <p id="copyStatus" role="status" aria-live="polite"></p>
-        </div>
+        <textarea id="demoNotes" name="notes" rows="3" placeholder="Tell us about your typical project MW size or CAD/financial workflow..."></textarea>
+        <input type="text" name="_honey" tabindex="-1" aria-hidden="true" style="display:none">
+        <input type="hidden" name="_subject" value="IV Design &amp; Drafting Demo Request">
+        <p class="form-note">Your request is sent through FormSubmit to our team.</p>
+        <button type="submit" class="btn-primary">Request Demo</button>
+        <p id="demoStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -592,7 +594,7 @@
   </main>
   <dialog id="mediaViewer" class="media-viewer" aria-label="Image gallery">
     <div class="viewer-bar"><span id="viewerCount" aria-live="polite"></span><button type="button" id="viewerClose" aria-label="Close gallery">Close ×</button></div>
-    <img id="viewerImage" alt="">
+    <img width="1200" height="800" loading="lazy" fetchpriority="low" id="viewerImage" alt="">
     <div class="viewer-bottom"><button type="button" id="viewerPrev" aria-label="Previous image">← Previous</button><p id="viewerCaption"></p><button type="button" id="viewerNext" aria-label="Next image">Next →</button></div>
   </dialog>
   <footer>
@@ -602,11 +604,12 @@
     </div>
   </footer>
 
+  <script src="media-dimensions.js"></script><script src="media-enhancements.js"></script>
   <script src="results-data.js"></script>
   <script src="finance-model.js?v=1"></script>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
   <script src="terrain.js"></script>
-  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js"></script><script src="navigation.js?v=3"></script><script src="software-guide.js?v=1"></script><script src="media-gallery.js"></script><script src="wind-terrain.js"></script><script src="location-terrain.js?v=1"></script>
+  <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js?v=2"></script><script src="navigation.js?v=4"></script><script src="software-guide.js?v=2"></script><script src="media-gallery.js?v=2"></script><script src="wind-terrain.js"></script><script src="location-terrain.js?v=1"></script>
 </body>
 </html>
 

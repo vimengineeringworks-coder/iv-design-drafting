@@ -22,8 +22,9 @@
       if (!control) {
         control = document.createElement('button');
         control.type = 'button';
-        img.replaceWith(control);
-        control.append(img);
+        const media = img.closest('picture') || img;
+        media.replaceWith(control);
+        control.append(media);
       }
       control.classList.add('gallery-trigger');
       control.setAttribute('aria-label', 'Enlarge ' + label);

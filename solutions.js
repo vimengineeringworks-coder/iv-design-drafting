@@ -65,7 +65,7 @@ function renderSolution(key) {
     if (![...select.options].some(option => option.value === record.focus))
       select.add(new Option(record.focus, record.focus));
     select.value = record.focus;
-    get('draft').hidden = true;
+    get('demoStatus').textContent = '';
   };
   get('solutionOutput').href = record.output || '#demo';
   get('solutionOutput').textContent = record.output ? 'Inspect sample output →' : 'Discuss this output →';

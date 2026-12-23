@@ -107,3 +107,34 @@ header .nav-links a[aria-current="page"] { box-shadow: 0 2px #16815d; }
 #locationStatus{font-size:14px;color:#25483e;font-weight:600}
 .sample-terrain>summary{background:#e6efe8}
 @media(max-width:700px){.guide-grid{grid-template-columns:1fr}.terrain-location-form label{flex:1 1 135px}.faq-tools input{width:100%}.location-terrain{padding:12px}}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: #fff;
+  color: #123b39;
+  border: 2px solid #176c61;
+  border-radius: 6px;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+.asset-picture { display: contents; }
+.contact-form button[type="submit"] { width: 100%; }
+.contact-form button:disabled { opacity: .7; cursor: wait; }
+#demoStatus { min-height: 1.4em; }
+.section-hdr h1 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.stage-card h2, .tool-card h2, .deliv-card h2 {
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+#charts > .container > h1 { font-size: 21px; color: var(--navy); margin-bottom: 12px; }
+.guide-card h2 { margin: 7px 0; color: #173831; font-size: 20px; }

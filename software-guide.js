@@ -24,18 +24,23 @@
     {name:'General support',tag:'Access and workflow',images:[],intro:'Answers about access and engineering review.',faq:[
       ['How do I access CAD Layout?','Open cad.ivdesign.in, enter an approved email and use the six-digit code sent to that inbox.'],
       ['How long does a CAD session last?','The current session lasts up to eight hours. Signing out or clearing cookies requires a new code.'],
-      ['Can I request a demonstration?','Use Request Demo to prepare an email describing the software you want to review.'],
+      ['Can I request a demonstration?','Use Request Demo to send your details and the software you want to review.'],
       ['Are sample results final engineering designs?','Sample outputs illustrate the workflow. Verify inputs, standards and calculations for the specific site before issuing drawings.'] ]}
   ];
   const root=document.getElementById('softwareGuide'), faq=document.getElementById('faqGuide');
   if(!root||!faq)return;
   const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
   for(const g of groups.filter(g=>g.images.length)){
-    const card=make('article','','guide-card');card.append(make('small',g.tag),make('h3',g.name),make('p',g.intro));
+    const card=make('article','','guide-card');card.append(make('small',g.tag),make('h2',g.name),make('p',g.intro));
     const gallery=make('div','','guide-images');gallery.dataset.gallery=g.name;
     for(const [i,src] of g.images.entries()){
       const fig=make('figure'),img=make('img');img.src=src;img.alt=g.name+' sample '+(i+1);img.loading='lazy';
-      fig.append(img,make('figcaption',i===0?'Sample output':'Additional view'));gallery.append(fig);
+      if(src.endsWith('.png')){
+        const picture=make('picture','','asset-picture'),source=make('source');
+        source.type='image/webp';source.srcset=src.replace(/\.png$/,'.webp');
+        picture.append(source,img);fig.append(picture);
+      }else fig.append(img);
+      fig.append(make('figcaption',i===0?'Sample output':'Additional view'));gallery.append(fig);
     }
     card.append(gallery);const a=make('a','Ask about this software →');a.href='#demo';card.append(a);root.append(card);
   }

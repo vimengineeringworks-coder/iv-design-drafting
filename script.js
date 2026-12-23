@@ -53,35 +53,30 @@ document.addEventListener('keydown', event => {
 });
 
 const form = byId('demoForm');
-form.addEventListener('input', () => { byId('draft').hidden = true; });
-byId('copyDraft').addEventListener('click', async () => {
-  const draft = byId('draftText');
-  const status = byId('copyStatus');
-  try {
-    await navigator.clipboard.writeText(draft.value);
-    status.textContent = 'Draft copied.';
-  } catch {
-    draft.focus();
-    draft.select();
-    status.textContent = 'Text selected. Press Ctrl+C or use your device’s copy command.';
-  }
-});
-form.addEventListener('submit', event => {
+const demoStatus = byId('demoStatus');
+const demoSubmit = form.querySelector('[type="submit"]');
+form.addEventListener('input', () => { demoStatus.textContent = ''; });
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  const value = id => byId(id).value.trim();
-  const subject = 'IV Design & Drafting Demo Request — ' + value('demoCompany');
-  const body = [
-    'Name: ' + value('demoName'), 'Company: ' + value('demoCompany'),
-    'Email: ' + value('demoEmail'), 'Focus: ' + value('demoFocus'),
-    '', 'Notes: ' + value('demoNotes')
-  ].join('\r\n');
-  byId('draftText').value = subject + '\n\n' + body;
-  const link = byId('openEmail');
-  link.href = 'mailto:meganathan@ivdesign.in?subject=' + encodeURIComponent(subject)
-    + '&body=' + encodeURIComponent(body);
-  byId('draft').hidden = false;
-  byId('copyStatus').textContent = '';
-  byId('draftText').focus();
+  if (demoSubmit.disabled || !form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form));
+  demoSubmit.disabled = true;
+  demoStatus.textContent = 'Sending your request…';
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/meganathan@ivdesign.in', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok || ![true, 'true'].includes(result.success)) throw new Error('Submission failed');
+    form.reset();
+    demoStatus.textContent = 'Your request was submitted. Thank you for your interest.';
+  } catch {
+    demoStatus.textContent = 'Your request could not be submitted. Please try again or email meganathan@ivdesign.in.';
+  } finally {
+    demoSubmit.disabled = false;
+  }
 });
 
 const catalog = [
