@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css?v=8" />
   <link rel="stylesheet" href="home.css?v=3" />
   <link rel="stylesheet" href="polish.css?v=5" />
+  <link rel="stylesheet" href="preview.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -52,6 +53,16 @@
         </figure>
       </div>
     </div>
+    <section class="preview-hub" aria-labelledby="previewHubTitle">
+      <div class="preview-hub-head"><div><span class="home-kicker">Software workspace</span><h2 id="previewHubTitle">Choose a design workflow</h2></div><a href="#software-guide">Compare tools →</a></div>
+      <div class="preview-tools">
+        <article><span class="preview-tag">01 · Layout</span><h3>CAD layout preparation</h3><p>Arrange PV modules, review layout checks and prepare drawing exports.</p><a href="https://cad.ivdesign.in/" target="_blank" rel="noopener">Open CAD workspace ↗</a><a href="#cad-sample-gallery">View sample drawings →</a></article>
+        <article><span class="preview-tag">02 · Structures</span><h3>GA structure design</h3><p>Explore framing arrangements, structural views and drawing sheets.</p><a href="#solution-ga">Explore structure results →</a></article>
+        <article><span class="preview-tag">03 · Electrical</span><h3>Substation design</h3><p>Review electrical layouts, single-line diagrams and equipment schedules.</p><a href="#solution-substation">Explore electrical results →</a></article>
+        <article><span class="preview-tag">04 · Commercial</span><h3>IV Tender</h3><p>Discuss tender and commercial workflows with the engineering team.</p><a href="#demo" data-preview-tender>Request a tender demo →</a></article>
+      </div>
+      <div class="preview-flow"><strong>Design workflow</strong><span>Site inputs</span><b aria-hidden="true">→</b><span>Design checks</span><b aria-hidden="true">→</b><span>Drawings &amp; reports</span></div>
+    </section>
     <div class="home-solutions media-spotlight">
       <div class="home-section-head">
         <div><span class="home-kicker">3D design films</span><h2>Explore renewable plants in 3D</h2></div>
@@ -629,6 +640,16 @@
   <script src="script.js?v=10"></script>
   <script src="terrain.js"></script>
   <script src="knowledge.js"></script><script src="layout-data.js"></script><script src="layout-view.js"></script><script src="solutions.js?v=2"></script><script src="navigation.js?v=5"></script><script src="software-guide.js?v=2"></script><script src="media-gallery.js?v=2"></script><script src="wind-terrain.js"></script><script src="location-terrain.js?v=1"></script>
+  <script>
+    document.querySelector('[data-preview-tender]').addEventListener('click', () => {
+      const focus = document.getElementById('demoFocus');
+      if (focus) {
+        const option = [...focus.options].find(o => o.value === 'IV Tender');
+        if (!option) focus.add(new Option('IV Tender', 'IV Tender'));
+        focus.value = 'IV Tender';
+      }
+    });
+  </script>
 </body>
 </html>
 
