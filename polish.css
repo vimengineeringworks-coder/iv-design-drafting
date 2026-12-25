@@ -138,3 +138,30 @@ header .nav-links a[aria-current="page"] { box-shadow: 0 2px #16815d; }
 }
 #charts > .container > h1 { font-size: 21px; color: var(--navy); margin-bottom: 12px; }
 .guide-card h2 { margin: 7px 0; color: #173831; font-size: 20px; }
+
+/* Keep homepage previews within a consistent, responsive frame. */
+#home .home-cards { align-items: stretch; }
+#home .home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+#home .home-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  background: #dce9e5;
+}
+#home .home-card > div { flex: 1; }
+#home .home-card:focus-visible { outline: 3px solid #198765; outline-offset: 3px; }
+@media (min-width: 641px) and (max-width: 850px) {
+  #home .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #home .home-cards { grid-template-columns: 1fr; gap: 12px; }
+}
